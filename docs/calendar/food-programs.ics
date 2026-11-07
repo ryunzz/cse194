@@ -1,0 +1,545 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Full Plate//UCSD food programs//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Full Plate · UCSD food programs
+X-WR-CALDESC:Application help hours\, food pickups\, and distributions for 
+ UC San Diego students\, from public program pages. Hours verified 10/29/26
+ . Confirm with the program before you go.
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VTIMEZONE
+TZID:America/Los_Angeles
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0800
+TZOFFSETTO:-0700
+TZNAME:PDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0700
+TZOFFSETTO:-0800
+TZNAME:PST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:calfresh-1-mo@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261012T140000
+DTEND;TZID=America/Los_Angeles:20261012T160000
+RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20261205T075959Z
+SUMMARY:CalFresh drop-in
+LOCATION:Malk Hall\, Basic Needs Center (Ridgewalk North)
+DESCRIPTION:CalFresh (California SNAP / EBT)\nIn person · Malk Hall\, Basi
+ c Needs Center (Ridgewalk North)\nHow to apply: Apply at https://benefitsc
+ al.com/r/ucsandiegocalfresh or fill out the UCSD CalFresh Assistance Form 
+ at https://basicneeds.ucsd.edu/forms/calfresh/index.html and book with the
+  CalFresh team. A county interview follows. Decisions take up to 30 days. 
+ If you qualify for expedited service\, you get benefits by day 3.\nSource:
+  https://basicneeds.ucsd.edu/food-security/calfresh/index.html\nHours veri
+ fied 10/29/26 by Full Plate. Confirm with the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:calfresh-2-tu@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261013T090000
+DTEND;TZID=America/Los_Angeles:20261013T110000
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20261205T075959Z
+SUMMARY:CalFresh drop-in
+LOCATION:Malk Hall\, Basic Needs Center (Ridgewalk North)
+DESCRIPTION:CalFresh (California SNAP / EBT)\nIn person · Malk Hall\, Basi
+ c Needs Center (Ridgewalk North)\nHow to apply: Apply at https://benefitsc
+ al.com/r/ucsandiegocalfresh or fill out the UCSD CalFresh Assistance Form 
+ at https://basicneeds.ucsd.edu/forms/calfresh/index.html and book with the
+  CalFresh team. A county interview follows. Decisions take up to 30 days. 
+ If you qualify for expedited service\, you get benefits by day 3.\nSource:
+  https://basicneeds.ucsd.edu/food-security/calfresh/index.html\nHours veri
+ fied 10/29/26 by Full Plate. Confirm with the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:calfresh-3-tu@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261013T110000
+DTEND;TZID=America/Los_Angeles:20261013T140000
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20261205T075959Z
+SUMMARY:CalFresh drop-in
+LOCATION:Student Center A
+DESCRIPTION:CalFresh (California SNAP / EBT)\nIn person · Student Center A
+ \nHow to apply: Apply at https://benefitscal.com/r/ucsandiegocalfresh or f
+ ill out the UCSD CalFresh Assistance Form at https://basicneeds.ucsd.edu/f
+ orms/calfresh/index.html and book with the CalFresh team. A county intervi
+ ew follows. Decisions take up to 30 days. If you qualify for expedited ser
+ vice\, you get benefits by day 3.\nSource: https://basicneeds.ucsd.edu/foo
+ d-security/calfresh/index.html\nHours verified 10/29/26 by Full Plate. Con
+ firm with the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:calfresh-4-tu@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261013T120000
+DTEND;TZID=America/Los_Angeles:20261013T130000
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20261205T075959Z
+SUMMARY:CalFresh drop-in (virtual)
+LOCATION:Online (link from the program)
+DESCRIPTION:CalFresh (California SNAP / EBT)\nVirtual · Online (link from 
+ the program)\nHow to apply: Apply at https://benefitscal.com/r/ucsandiegoc
+ alfresh or fill out the UCSD CalFresh Assistance Form at https://basicneed
+ s.ucsd.edu/forms/calfresh/index.html and book with the CalFresh team. A co
+ unty interview follows. Decisions take up to 30 days. If you qualify for e
+ xpedited service\, you get benefits by day 3.\nSource: https://basicneeds.
+ ucsd.edu/food-security/calfresh/index.html\nHours verified 10/29/26 by Ful
+ l Plate. Confirm with the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:calfresh-5-we@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261014T090000
+DTEND;TZID=America/Los_Angeles:20261014T150000
+RRULE:FREQ=WEEKLY;BYDAY=WE;UNTIL=20261205T075959Z
+SUMMARY:CalFresh: county worker in person
+LOCATION:Malk Hall\, Basic Needs Center (Ridgewalk North)
+DESCRIPTION:CalFresh (California SNAP / EBT)\nIn person · Malk Hall\, Basi
+ c Needs Center (Ridgewalk North)\nMay be closed Nov 11 (holiday closures u
+ nconfirmed).\nHow to apply: Apply at https://benefitscal.com/r/ucsandiegoc
+ alfresh or fill out the UCSD CalFresh Assistance Form at https://basicneed
+ s.ucsd.edu/forms/calfresh/index.html and book with the CalFresh team. A co
+ unty interview follows. Decisions take up to 30 days. If you qualify for e
+ xpedited service\, you get benefits by day 3.\nSource: https://basicneeds.
+ ucsd.edu/food-security/calfresh/index.html\nHours verified 10/29/26 by Ful
+ l Plate. Confirm with the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:calfresh-6-we@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261014T130000
+DTEND;TZID=America/Los_Angeles:20261014T150000
+RRULE:FREQ=WEEKLY;BYDAY=WE;UNTIL=20261205T075959Z
+SUMMARY:CalFresh drop-in
+LOCATION:Student Center A
+DESCRIPTION:CalFresh (California SNAP / EBT)\nIn person · Student Center A
+ \nMay be closed Nov 11 (holiday closures unconfirmed).\nHow to apply: Appl
+ y at https://benefitscal.com/r/ucsandiegocalfresh or fill out the UCSD Cal
+ Fresh Assistance Form at https://basicneeds.ucsd.edu/forms/calfresh/index.
+ html and book with the CalFresh team. A county interview follows. Decision
+ s take up to 30 days. If you qualify for expedited service\, you get benef
+ its by day 3.\nSource: https://basicneeds.ucsd.edu/food-security/calfresh/
+ index.html\nHours verified 10/29/26 by Full Plate. Confirm with the progra
+ m before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:calfresh-7-we@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261014T180000
+DTEND;TZID=America/Los_Angeles:20261014T190000
+RRULE:FREQ=WEEKLY;BYDAY=WE;UNTIL=20261205T075959Z
+SUMMARY:CalFresh drop-in (virtual)
+LOCATION:Online (link from the program)
+DESCRIPTION:CalFresh (California SNAP / EBT)\nVirtual · Online (link from 
+ the program)\nMay be closed Nov 11 (holiday closures unconfirmed).\nHow to
+  apply: Apply at https://benefitscal.com/r/ucsandiegocalfresh or fill out 
+ the UCSD CalFresh Assistance Form at https://basicneeds.ucsd.edu/forms/cal
+ fresh/index.html and book with the CalFresh team. A county interview follo
+ ws. Decisions take up to 30 days. If you qualify for expedited service\, y
+ ou get benefits by day 3.\nSource: https://basicneeds.ucsd.edu/food-securi
+ ty/calfresh/index.html\nHours verified 10/29/26 by Full Plate. Confirm wit
+ h the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:calfresh-8-th@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261015T110000
+DTEND;TZID=America/Los_Angeles:20261015T130000
+RRULE:FREQ=WEEKLY;BYDAY=TH;UNTIL=20261205T075959Z
+SUMMARY:CalFresh drop-in
+LOCATION:Student Center A
+DESCRIPTION:CalFresh (California SNAP / EBT)\nIn person · Student Center A
+ \nMay be closed Nov 26 (holiday closures unconfirmed).\nHow to apply: Appl
+ y at https://benefitscal.com/r/ucsandiegocalfresh or fill out the UCSD Cal
+ Fresh Assistance Form at https://basicneeds.ucsd.edu/forms/calfresh/index.
+ html and book with the CalFresh team. A county interview follows. Decision
+ s take up to 30 days. If you qualify for expedited service\, you get benef
+ its by day 3.\nSource: https://basicneeds.ucsd.edu/food-security/calfresh/
+ index.html\nHours verified 10/29/26 by Full Plate. Confirm with the progra
+ m before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:calfresh-9-th@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261015T150000
+DTEND;TZID=America/Los_Angeles:20261015T170000
+RRULE:FREQ=WEEKLY;BYDAY=TH;UNTIL=20261205T075959Z
+SUMMARY:CalFresh drop-in
+LOCATION:Malk Hall\, Basic Needs Center (Ridgewalk North)
+DESCRIPTION:CalFresh (California SNAP / EBT)\nIn person · Malk Hall\, Basi
+ c Needs Center (Ridgewalk North)\nMay be closed Nov 26 (holiday closures u
+ nconfirmed).\nHow to apply: Apply at https://benefitscal.com/r/ucsandiegoc
+ alfresh or fill out the UCSD CalFresh Assistance Form at https://basicneed
+ s.ucsd.edu/forms/calfresh/index.html and book with the CalFresh team. A co
+ unty interview follows. Decisions take up to 30 days. If you qualify for e
+ xpedited service\, you get benefits by day 3.\nSource: https://basicneeds.
+ ucsd.edu/food-security/calfresh/index.html\nHours verified 10/29/26 by Ful
+ l Plate. Confirm with the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:calfresh-10-th@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261015T180000
+DTEND;TZID=America/Los_Angeles:20261015T190000
+RRULE:FREQ=WEEKLY;BYDAY=TH;UNTIL=20261205T075959Z
+SUMMARY:CalFresh drop-in (virtual)
+LOCATION:Online (link from the program)
+DESCRIPTION:CalFresh (California SNAP / EBT)\nVirtual · Online (link from 
+ the program)\nMay be closed Nov 26 (holiday closures unconfirmed).\nHow to
+  apply: Apply at https://benefitscal.com/r/ucsandiegocalfresh or fill out 
+ the UCSD CalFresh Assistance Form at https://basicneeds.ucsd.edu/forms/cal
+ fresh/index.html and book with the CalFresh team. A county interview follo
+ ws. Decisions take up to 30 days. If you qualify for expedited service\, y
+ ou get benefits by day 3.\nSource: https://basicneeds.ucsd.edu/food-securi
+ ty/calfresh/index.html\nHours verified 10/29/26 by Full Plate. Confirm wit
+ h the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:calfresh-11-fr@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261016T120000
+DTEND;TZID=America/Los_Angeles:20261016T130000
+RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261205T075959Z
+SUMMARY:CalFresh drop-in (virtual)
+LOCATION:Online (link from the program)
+DESCRIPTION:CalFresh (California SNAP / EBT)\nVirtual · Online (link from 
+ the program)\nMay be closed Nov 27 (holiday closures unconfirmed).\nHow to
+  apply: Apply at https://benefitscal.com/r/ucsandiegocalfresh or fill out 
+ the UCSD CalFresh Assistance Form at https://basicneeds.ucsd.edu/forms/cal
+ fresh/index.html and book with the CalFresh team. A county interview follo
+ ws. Decisions take up to 30 days. If you qualify for expedited service\, y
+ ou get benefits by day 3.\nSource: https://basicneeds.ucsd.edu/food-securi
+ ty/calfresh/index.html\nHours verified 10/29/26 by Full Plate. Confirm wit
+ h the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:calfresh-12-fr@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261016T150000
+DTEND;TZID=America/Los_Angeles:20261016T170000
+RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261205T075959Z
+SUMMARY:CalFresh drop-in
+LOCATION:Student Center A
+DESCRIPTION:CalFresh (California SNAP / EBT)\nIn person · Student Center A
+ \nMay be closed Nov 27 (holiday closures unconfirmed).\nHow to apply: Appl
+ y at https://benefitscal.com/r/ucsandiegocalfresh or fill out the UCSD Cal
+ Fresh Assistance Form at https://basicneeds.ucsd.edu/forms/calfresh/index.
+ html and book with the CalFresh team. A county interview follows. Decision
+ s take up to 30 days. If you qualify for expedited service\, you get benef
+ its by day 3.\nSource: https://basicneeds.ucsd.edu/food-security/calfresh/
+ index.html\nHours verified 10/29/26 by Full Plate. Confirm with the progra
+ m before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feeding-sd-1-tu@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261103T090000
+DTEND;TZID=America/Los_Angeles:20261103T130000
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20261213T075959Z
+SUMMARY:Feeding SD Marketplace
+LOCATION:Feeding San Diego Marketplace\, 9477 Waples St\, Ste 100\, San Die
+ go 92121
+DESCRIPTION:Feeding San Diego\nIn person · Feeding San Diego Marketplace\,
+  9477 Waples St\, Ste 100\, San Diego 92121\nReserve on the Feeding San Di
+ ego online calendar. Walk-ins are welcome\, but expect a wait. Once a mont
+ h per household.\nHow to apply: Search the Find Food Map by zip (try 92093
+ \, 92122\, 92037) at https://feedingsandiego.org/get-help/. Marketplace: r
+ eserve on their online calendar. Walk-ins are welcome\, but expect a wait.
+ \nSource: https://feedingsandiego.org/get-help/\nHours verified 10/29/26 b
+ y Full Plate. Confirm with the program before you go.
+CATEGORIES:Get food
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feeding-sd-1-we@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261104T090000
+DTEND;TZID=America/Los_Angeles:20261104T130000
+RRULE:FREQ=WEEKLY;BYDAY=WE;UNTIL=20261213T075959Z
+SUMMARY:Feeding SD Marketplace
+LOCATION:Feeding San Diego Marketplace\, 9477 Waples St\, Ste 100\, San Die
+ go 92121
+DESCRIPTION:Feeding San Diego\nIn person · Feeding San Diego Marketplace\,
+  9477 Waples St\, Ste 100\, San Diego 92121\nReserve on the Feeding San Di
+ ego online calendar. Walk-ins are welcome\, but expect a wait. Once a mont
+ h per household.\nHow to apply: Search the Find Food Map by zip (try 92093
+ \, 92122\, 92037) at https://feedingsandiego.org/get-help/. Marketplace: r
+ eserve on their online calendar. Walk-ins are welcome\, but expect a wait.
+ \nSource: https://feedingsandiego.org/get-help/\nHours verified 10/29/26 b
+ y Full Plate. Confirm with the program before you go.
+CATEGORIES:Get food
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feeding-sd-2-tu@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261103T170000
+DTEND;TZID=America/Los_Angeles:20261103T190000
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20261213T075959Z
+SUMMARY:Feeding SD Marketplace
+LOCATION:Feeding San Diego Marketplace\, 9477 Waples St\, Ste 100\, San Die
+ go 92121
+DESCRIPTION:Feeding San Diego\nIn person · Feeding San Diego Marketplace\,
+  9477 Waples St\, Ste 100\, San Diego 92121\nReserve on the Feeding San Di
+ ego online calendar. Walk-ins are welcome\, but expect a wait. Once a mont
+ h per household.\nHow to apply: Search the Find Food Map by zip (try 92093
+ \, 92122\, 92037) at https://feedingsandiego.org/get-help/. Marketplace: r
+ eserve on their online calendar. Walk-ins are welcome\, but expect a wait.
+ \nSource: https://feedingsandiego.org/get-help/\nHours verified 10/29/26 b
+ y Full Plate. Confirm with the program before you go.
+CATEGORIES:Get food
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feeding-sd-2-we@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261104T170000
+DTEND;TZID=America/Los_Angeles:20261104T190000
+RRULE:FREQ=WEEKLY;BYDAY=WE;UNTIL=20261213T075959Z
+SUMMARY:Feeding SD Marketplace
+LOCATION:Feeding San Diego Marketplace\, 9477 Waples St\, Ste 100\, San Die
+ go 92121
+DESCRIPTION:Feeding San Diego\nIn person · Feeding San Diego Marketplace\,
+  9477 Waples St\, Ste 100\, San Diego 92121\nReserve on the Feeding San Di
+ ego online calendar. Walk-ins are welcome\, but expect a wait. Once a mont
+ h per household.\nHow to apply: Search the Find Food Map by zip (try 92093
+ \, 92122\, 92037) at https://feedingsandiego.org/get-help/. Marketplace: r
+ eserve on their online calendar. Walk-ins are welcome\, but expect a wait.
+ \nSource: https://feedingsandiego.org/get-help/\nHours verified 10/29/26 b
+ y Full Plate. Confirm with the program before you go.
+CATEGORIES:Get food
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feeding-sd-3-th@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261029T090000
+DTEND;TZID=America/Los_Angeles:20261029T130000
+RRULE:FREQ=WEEKLY;BYDAY=TH;UNTIL=20261213T075959Z
+SUMMARY:Feeding SD Marketplace
+LOCATION:Feeding San Diego Marketplace\, 9477 Waples St\, Ste 100\, San Die
+ go 92121
+DESCRIPTION:Feeding San Diego\nIn person · Feeding San Diego Marketplace\,
+  9477 Waples St\, Ste 100\, San Diego 92121\nReserve on the Feeding San Di
+ ego online calendar. Walk-ins are welcome\, but expect a wait. Once a mont
+ h per household.\nHow to apply: Search the Find Food Map by zip (try 92093
+ \, 92122\, 92037) at https://feedingsandiego.org/get-help/. Marketplace: r
+ eserve on their online calendar. Walk-ins are welcome\, but expect a wait.
+ \nSource: https://feedingsandiego.org/get-help/\nHours verified 10/29/26 b
+ y Full Plate. Confirm with the program before you go.
+CATEGORIES:Get food
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feeding-sd-3-fr@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261030T090000
+DTEND;TZID=America/Los_Angeles:20261030T130000
+RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20261213T075959Z
+SUMMARY:Feeding SD Marketplace
+LOCATION:Feeding San Diego Marketplace\, 9477 Waples St\, Ste 100\, San Die
+ go 92121
+DESCRIPTION:Feeding San Diego\nIn person · Feeding San Diego Marketplace\,
+  9477 Waples St\, Ste 100\, San Diego 92121\nReserve on the Feeding San Di
+ ego online calendar. Walk-ins are welcome\, but expect a wait. Once a mont
+ h per household.\nHow to apply: Search the Find Food Map by zip (try 92093
+ \, 92122\, 92037) at https://feedingsandiego.org/get-help/. Marketplace: r
+ eserve on their online calendar. Walk-ins are welcome\, but expect a wait.
+ \nSource: https://feedingsandiego.org/get-help/\nHours verified 10/29/26 b
+ y Full Plate. Confirm with the program before you go.
+CATEGORIES:Get food
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:feeding-sd-4-sa@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261031T090000
+DTEND;TZID=America/Los_Angeles:20261031T130000
+RRULE:FREQ=MONTHLY;BYDAY=1SA,3SA,5SA;UNTIL=20261213T075959Z
+SUMMARY:Feeding SD Marketplace
+LOCATION:Feeding San Diego Marketplace\, 9477 Waples St\, Ste 100\, San Die
+ go 92121
+DESCRIPTION:Feeding San Diego\nIn person · Feeding San Diego Marketplace\,
+  9477 Waples St\, Ste 100\, San Diego 92121\n1st\, 3rd\, and 5th Saturdays
+ . Reservation required. Reserve on the Feeding San Diego online calendar. 
+ Walk-ins are welcome\, but expect a wait. Once a month per household.\nHow
+  to apply: Search the Find Food Map by zip (try 92093\, 92122\, 92037) at 
+ https://feedingsandiego.org/get-help/. Marketplace: reserve on their onlin
+ e calendar. Walk-ins are welcome\, but expect a wait.\nSource: https://fee
+ dingsandiego.org/get-help/\nHours verified 10/29/26 by Full Plate. Confirm
+  with the program before you go.
+CATEGORIES:Get food
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:basic-needs-1-2026-11-20@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261120T120000
+DTEND;TZID=America/Los_Angeles:20261120T143000
+SUMMARY:Free food distribution (open to everyone)
+LOCATION:Malk Hall\, Basic Needs Center (Ridgewalk North)
+DESCRIPTION:Basic Needs Free Food Distributions\nIn person · Malk Hall\, B
+ asic Needs Center (Ridgewalk North)\nSource: https://basicneeds.ucsd.edu/\
+ nHours verified 10/29/26 by Full Plate. Confirm with the program before yo
+ u go.
+CATEGORIES:Get food
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:basic-needs-1-2026-12-11@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261211T120000
+DTEND;TZID=America/Los_Angeles:20261211T143000
+SUMMARY:Free food distribution (open to everyone)
+LOCATION:Malk Hall\, Basic Needs Center (Ridgewalk North)
+DESCRIPTION:Basic Needs Free Food Distributions\nIn person · Malk Hall\, B
+ asic Needs Center (Ridgewalk North)\nSource: https://basicneeds.ucsd.edu/\
+ nHours verified 10/29/26 by Full Plate. Confirm with the program before yo
+ u go.
+CATEGORIES:Get food
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:csa-box-1-th@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;VALUE=DATE:20261029
+DTEND;VALUE=DATE:20261030
+RRULE:FREQ=WEEKLY;BYDAY=TH;UNTIL=20261212
+SUMMARY:CSA box pickup (evening\, time not published)
+LOCATION:Graduate Student Lounge
+DESCRIPTION:CSA Box Program (GPSA)\nIn person · Graduate Student Lounge\nE
+ xact time not published (usually evening).\nPickup is limited\, and exact 
+ hours are not published. To switch your pickup week\, email basicneeds@ucs
+ d.edu and FoodShed at least 2 days ahead.\nHow to apply: Waitlist applicat
+ ion on the GPSA site (https://sites.google.com/gsa.ucsd.edu/ucsdgraduatecs
+ aprogram/home)\, open until the end of the quarter.\nSource: https://basic
+ needs.ucsd.edu/food-security/csa-box-program/index.html\nHours verified 10
+ /29/26 by Full Plate. Confirm with the program before you go.
+CATEGORIES:Get food
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:csa-box-2-sa@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+RRULE:FREQ=WEEKLY;BYDAY=SA;UNTIL=20261212
+SUMMARY:CSA box pickup (morning\, time not published)
+LOCATION:OMS Food Pantry (Grad Housing)
+DESCRIPTION:CSA Box Program (GPSA)\nIn person · OMS Food Pantry (Grad Hous
+ ing)\nExact time not published (usually morning).\nPickup is limited\, and
+  exact hours are not published. To switch your pickup week\, email basicne
+ eds@ucsd.edu and FoodShed at least 2 days ahead.\nHow to apply: Waitlist a
+ pplication on the GPSA site (https://sites.google.com/gsa.ucsd.edu/ucsdgra
+ duatecsaprogram/home)\, open until the end of the quarter.\nSource: https:
+ //basicneeds.ucsd.edu/food-security/csa-box-program/index.html\nHours veri
+ fied 10/29/26 by Full Plate. Confirm with the program before you go.
+CATEGORIES:Get food
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wic-1-mo@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261102T080000
+DTEND;TZID=America/Los_Angeles:20261102T120000
+RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20261213T075959Z
+SUMMARY:WIC office open
+LOCATION:WIC Linda Vista (Scripps)\, 6973 Linda Vista Rd\, Bldg C\, San Die
+ go 92111
+DESCRIPTION:WIC\nIn person · WIC Linda Vista (Scripps)\, 6973 Linda Vista 
+ Rd\, Bldg C\, San Diego 92111\nAppointments: 619-260-3400. Only a WIC offi
+ ce can confirm eligibility.\nHow to apply: Only a local WIC office can con
+ firm eligibility. Call the CA WIC line at 1-800-852-5770 (M-F 8-5) or emai
+ l WIC@cdph.ca.gov.\nSource: https://www.fns.usda.gov/wic/fr-042926\nHours 
+ verified 10/29/26 by Full Plate. Confirm with the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wic-1-tu@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261103T080000
+DTEND;TZID=America/Los_Angeles:20261103T120000
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20261213T075959Z
+SUMMARY:WIC office open
+LOCATION:WIC Linda Vista (Scripps)\, 6973 Linda Vista Rd\, Bldg C\, San Die
+ go 92111
+DESCRIPTION:WIC\nIn person · WIC Linda Vista (Scripps)\, 6973 Linda Vista 
+ Rd\, Bldg C\, San Diego 92111\nAppointments: 619-260-3400. Only a WIC offi
+ ce can confirm eligibility.\nHow to apply: Only a local WIC office can con
+ firm eligibility. Call the CA WIC line at 1-800-852-5770 (M-F 8-5) or emai
+ l WIC@cdph.ca.gov.\nSource: https://www.fns.usda.gov/wic/fr-042926\nHours 
+ verified 10/29/26 by Full Plate. Confirm with the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wic-2-mo@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261102T130000
+DTEND;TZID=America/Los_Angeles:20261102T170000
+RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20261213T075959Z
+SUMMARY:WIC office open
+LOCATION:WIC Linda Vista (Scripps)\, 6973 Linda Vista Rd\, Bldg C\, San Die
+ go 92111
+DESCRIPTION:WIC\nIn person · WIC Linda Vista (Scripps)\, 6973 Linda Vista 
+ Rd\, Bldg C\, San Diego 92111\nAppointments: 619-260-3400. Only a WIC offi
+ ce can confirm eligibility.\nHow to apply: Only a local WIC office can con
+ firm eligibility. Call the CA WIC line at 1-800-852-5770 (M-F 8-5) or emai
+ l WIC@cdph.ca.gov.\nSource: https://www.fns.usda.gov/wic/fr-042926\nHours 
+ verified 10/29/26 by Full Plate. Confirm with the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wic-2-tu@fullplate
+DTSTAMP:20261029T000000Z
+DTSTART;TZID=America/Los_Angeles:20261103T130000
+DTEND;TZID=America/Los_Angeles:20261103T170000
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20261213T075959Z
+SUMMARY:WIC office open
+LOCATION:WIC Linda Vista (Scripps)\, 6973 Linda Vista Rd\, Bldg C\, San Die
+ go 92111
+DESCRIPTION:WIC\nIn person · WIC Linda Vista (Scripps)\, 6973 Linda Vista 
+ Rd\, Bldg C\, San Diego 92111\nAppointments: 619-260-3400. Only a WIC offi
+ ce can confirm eligibility.\nHow to apply: Only a local WIC office can con
+ firm eligibility. Call the CA WIC line at 1-800-852-5770 (M-F 8-5) or emai
+ l WIC@cdph.ca.gov.\nSource: https://www.fns.usda.gov/wic/fr-042926\nHours 
+ verified 10/29/26 by Full Plate. Confirm with the program before you go.
+CATEGORIES:Help applying
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

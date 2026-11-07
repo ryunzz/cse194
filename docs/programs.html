@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food programs · Full Plate</title>
+  <meta name="description" content="Food assistance programs a UC San Diego student might qualify for: who each mentions, how to apply, and where to use it.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="wrap">
+    <h1>Food programs</h1>
+    <p class="lede">Campus, state, and nonprofit programs that help pay for or provide food, with who each one says it serves, how to apply, and where you can use it.</p>
+    <div class="callout">
+      <strong>This page does not decide whether you qualify.</strong> It shows what each program's own rules say.
+      Only the program can confirm eligibility, and many have exceptions not listed here. When in doubt, apply or ask UCSD Basic Needs (<a href="mailto:basicneeds@ucsd.edu">basicneeds@ucsd.edu</a>) to help you sort out options.
+    </div>
+
+    <section class="controls" aria-label="Filter programs">
+      <div>
+        <label class="control-label" for="q">Search</label>
+        <input id="q" class="search" type="search" placeholder="Try: EBT, groceries, Malk Hall, grad…" autocomplete="off">
+      </div>
+      <div>
+        <span class="control-label" id="who-label">Show programs that mention…</span>
+        <div class="chips" id="who" role="group" aria-labelledby="who-label"></div>
+      </div>
+      <div>
+        <span class="control-label" id="prov-label">Provider</span>
+        <div class="chips" id="prov" role="group" aria-labelledby="prov-label"></div>
+      </div>
+    </section>
+
+    <div class="result-line">
+      <p id="count" aria-live="polite" style="margin:0"></p>
+      <button class="linkbtn" id="clear" type="button" hidden>Clear filters</button>
+    </div>
+    <div class="view-toggle" role="group" aria-label="View">
+      <button type="button" class="view-btn" data-view="calendar" aria-pressed="true">Calendar</button>
+      <button type="button" class="view-btn" data-view="cards" aria-pressed="false">Program details</button>
+    </div>
+    <!-- Added Calendar toggling view-->
+    <section id="calendar-view" class="cal" aria-label="Weekly schedule">
+      <div class="cal-bar">
+        <div class="cal-nav">
+          <button type="button" class="cal-btn cal-prev" aria-label="Previous week">‹</button>
+          <h2 class="cal-week-label" aria-live="polite"></h2>
+          <button type="button" class="cal-btn cal-next" aria-label="Next week">›</button>
+          <button type="button" class="cal-btn cal-this-week">This week</button>
+        </div>
+        <ul class="cal-legend" aria-label="Legend">
+          <li><span class="swatch kind-apply"></span>Help applying</li>
+          <li><span class="swatch kind-food"></span>Get food</li>
+          <li><span class="swatch is-virtual"></span>Virtual</li>
+          <li><span class="swatch maybe-closed"></span>May be closed (unconfirmed)</li>
+        </ul>
+      </div>
+      <div class="cal-board"></div>
+      <p class="muted cal-foot">Select a session for location and details. Hours verified 10/29/26 from each program's site, so be sure to confirm before you go.</p>
+
+      <div class="cal-anytime">
+        <h3>No set hours: apply or check anytime</h3>
+        <div class="chips cal-anytime-list"></div>
+      </div>
+
+      <div class="cal-subscribe callout">
+        <h3>Get these hours in your own calendar</h3>
+        <p>Subscribe once and the schedule stays up to date when we update the site. Google refreshes subscribed calendars every few hours to a day.</p>
+        <div class="sub-actions">
+          <a class="sub-btn sub-google" target="_blank" rel="noopener">Add to Google Calendar</a>
+          <a class="sub-btn sub-apple">Apple / Outlook</a>
+          <a class="sub-btn sub-download" download="full-plate-food-programs.ics">Download .ics</a>
+        </div>
+        <label class="control-label" for="sub-url">Or paste this link into your calendar app ("subscribe from URL")</label>
+        <div class="sub-row"><input id="sub-url" class="search sub-url" readonly><button type="button" class="cal-btn sub-copy">Copy</button></div>
+        <p class="sub-local muted" hidden>Subscribe buttons work on the live site. Here you can download the file instead.</p>
+      </div>
+
+      <dialog class="cal-dialog" aria-label="Session details">
+        <div class="dlg-body"></div>
+        <div class="dlg-actions">
+          <button type="button" class="sub-btn dlg-program" data-program="">See program details →</button>
+          <button type="button" class="cal-btn dlg-close">Close</button>
+        </div>
+      </dialog>
+    </section>
+
+    <div id="cards" class="cards" hidden></div>
+
+    <!-- Shown only in the Program details view, together with the cards -->
+    <div id="program-details-extra" hidden>
+    <h2 id="rmp">Restaurants that accept CalFresh (Restaurant Meals Program)</h2>
+    <p class="muted">Only for CalFresh households where <em>every</em> member is 60 or older, has a disability, is the spouse of someone in those groups, or is experiencing homelessness. The EBT card has to be coded for RMP (ask your county worker or call 1-877-847-3663).</p>
+    <p id="rmp-summary"></p>
+    <div class="controls" style="margin-top:.5rem">
+      <div>
+        <label class="control-label" for="rq">Search restaurants by name, city, or zip</label>
+        <input id="rq" class="search" type="search" placeholder="e.g. 92122, Clairemont, Subway" autocomplete="off">
+      </div>
+    </div>
+    <p id="rcount" class="muted" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Restaurant</th><th scope="col">Address</th><th scope="col">City</th><th scope="col">Zip</th></tr></thead>
+        <tbody id="rbody"></tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:.85rem;margin-top:.5rem">Highlighted rows are in campus-area zips. Source: <a href="https://www.cdss.ca.gov/rmp">CDSS participating restaurant list</a>, San Diego County rows, as of <span id="rmp-asof"></span>. Restaurants join and leave the program, so call ahead.</p>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="data-for-web/programs.js"></script>
+  <script src="data-for-web/rmp.js"></script>
+  <script src="data-for-web/schedule.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/program-calendar.js"></script> <!-- Adding calendar feature -->
+
+  <script>
+
+
+  (function () {
+    var WHO = [
+      ["undergrad", "Undergrad"],
+      ["grad", "Grad / professional"],
+      ["international", "International (F-1, J-1)"],
+      ["undocumented", "Undocumented / AB540"],
+      ["parent", "Parent or pregnant"],
+      ["mealplan", "On a dining plan"],
+      ["special", "60+, disability, or unhoused"]
+    ];
+    var PROV = [["campus", "Campus"], ["federal/state", "Federal / State"], ["nonprofit", "Nonprofit"]];
+    var PROV_LABEL = { "campus": "UCSD campus", "federal/state": "Federal / State", "nonprofit": "Nonprofit" };
+    var WHO_LABEL = {}; WHO.forEach(function (w) { WHO_LABEL[w[0]] = w[1]; });
+
+    var state = { q: "", who: new Set(), prov: new Set(), view: "calendar", week: null }; // remember which view and week are showing
+    var programs = window.PROGRAMS || [];
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    // Escape, then turn URLs, emails, and @handles into links.
+    function rich(s) {
+      return esc(s)
+        .replace(/(https?:\/\/[^\s,;)]+[^\s,;).])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+        .replace(/(^|[\s(])(linktr\.ee\/[\w.-]+)/g, '$1<a href="https://$2" target="_blank" rel="noopener">$2</a>')
+        .replace(/([\w.+-]+@[\w-]+\.[\w.]+[a-z])/gi, '<a href="mailto:$1">$1</a>');
+    }
+    function field(label, text) {
+      return text ? '<div class="field"><h4>' + label + "</h4><p>" + rich(text) + "</p></div>" : "";
+    }
+
+    function chipGroup(el, items, set) {
+      items.forEach(function (it) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.textContent = it[1];
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          if (set.has(it[0])) set.delete(it[0]); else set.add(it[0]);
+          b.setAttribute("aria-pressed", String(set.has(it[0])));
+          render();
+        });
+        el.appendChild(b);
+      });
+    }
+    chipGroup(document.getElementById("who"), WHO, state.who);
+    chipGroup(document.getElementById("prov"), PROV, state.prov);
+
+    function matches(p) {
+      if (state.prov.size && !state.prov.has(p.provider_type)) return false;
+      if (state.who.size) {
+        var open = p.mentions.indexOf("everyone") >= 0;
+        var hit = p.mentions.some(function (m) { return state.who.has(m); });
+        if (!open && !hit) return false;
+      }
+      if (state.q) {
+        var hay = [p.name, p.provider_type, p.who_qualifies, p.student_rules, p.benefit, p.how_to_apply,
+          p.documents, p.where_usable, p.hours, p.contact, p.calendar].join(" ").toLowerCase();
+        if (state.q.split(/\s+/).some(function (w) { return hay.indexOf(w) < 0; })) return false;
+      }
+      return true;
+    }
+
+    function card(p) {
+      var tags = '<span class="tag provider">' + esc(PROV_LABEL[p.provider_type] || p.provider_type) + "</span>";
+      p.mentions.forEach(function (m) {
+        tags += '<span class="tag">' + esc(m === "everyone" ? "Open to everyone" : "Mentions: " + WHO_LABEL[m]) + "</span>";
+      });
+      (p.excludes || []).forEach(function (m) {
+        tags += '<span class="tag">' + esc("Not open to: " + WHO_LABEL[m]) + "</span>";
+      });
+      var note = p.food_insecure_flag
+        ? '<p class="note">Meant for students facing food insecurity or financial hardship.</p>' : "";
+      var more = field("Student-specific rules", p.student_rules) + field("Documents", p.documents) +
+        field("Hours", p.hours) + field("Dates & timing", p.calendar) + field("Contact", p.contact);
+      var src = p.source.map(function (u) {
+        return '<li><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, "")) + "</a></li>";
+      }).join("");
+      return '<article class="card" id="' + esc(p.id) + '" tabindex="-1">' +
+        '<div class="card-top"><h3>' + esc(p.name) + '</h3><span class="verified">Verified ' + esc(p.verified) + "</span></div>" +
+        '<div class="tags">' + tags + "</div>" + note +
+        (p.benefit ? '<p class="benefit">' + rich(p.benefit) + "</p>" : "") +
+        field("Who it's for", p.who_qualifies) +
+        field("How to apply", p.how_to_apply) +
+        field("Where to use it", p.where_usable) +
+        (more ? '<details class="more"><summary>Rules, hours & contact</summary>' + more + "</details>" : "") +
+        '<details class="more"><summary>Sources (' + p.source.length + ")</summary><ul class=\"sources\">" + src + "</ul></details>" +
+        "</article>";
+    }
+
+    function render() {
+      var shown = programs.filter(matches);
+      document.getElementById("cards").innerHTML = shown.length
+        ? shown.map(card).join("")
+        : '<div class="empty">No programs match these filters. Try removing one. Programs open to everyone always show when a "mentions" filter is on.</div>';
+      var filtered = state.q || state.who.size || state.prov.size;
+      document.getElementById("count").textContent =
+        "Showing " + shown.length + " of " + programs.length + " programs" + (filtered ? "" : " (A–Z)");
+      document.getElementById("clear").hidden = !filtered;
+      // Same filters drive the calendar.
+      var cal = state.view === "calendar";
+      document.getElementById("calendar-view").hidden = !cal;
+      document.getElementById("cards").hidden = cal;
+      document.getElementById("program-details-extra").hidden = cal;
+      document.querySelectorAll(".view-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === state.view)); });
+      if (cal && window.ProgramCalendar) ProgramCalendar.render(shown.map(function (p) { return p.id; }), state.week);
+      // Keep the URL in sync so a filtered view can be shared (e.g. programs.html?who=grad).
+      try {
+        var u = new URLSearchParams();
+        if (state.q) u.set("q", state.q);
+        if (state.who.size) u.set("who", Array.from(state.who).join(","));
+        if (state.prov.size) u.set("provider", Array.from(state.prov).join(","));
+        if (state.view !== "calendar") u.set("view", state.view);
+        if (state.week && state.view === "calendar") u.set("week", state.week);
+        var qs = u.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+      } catch (e) { /* file:// in some browsers */ }
+    }
+
+    // Read filters from the URL on load.
+    (function () {
+      var u = new URLSearchParams(location.search);
+      state.q = (u.get("q") || "").trim().toLowerCase();
+      document.getElementById("q").value = state.q;
+      (u.get("who") || "").split(",").filter(Boolean).forEach(function (k) { state.who.add(k); });
+      (u.get("provider") || "").split(",").filter(Boolean).forEach(function (k) { state.prov.add(k); });
+      if (u.get("view") === "cards") state.view = "cards";
+      state.week = u.get("week");
+      var all = WHO.concat(PROV);
+      document.querySelectorAll("#who .chip, #prov .chip").forEach(function (b, i) {
+        var k = all[i][0];
+        b.setAttribute("aria-pressed", String(state.who.has(k) || state.prov.has(k)));
+      });
+    })();
+
+    document.getElementById("q").addEventListener("input", function (e) {
+      state.q = e.target.value.trim().toLowerCase(); render();
+    });
+    document.getElementById("clear").addEventListener("click", function () {
+      state.q = ""; state.who.clear(); state.prov.clear();
+      document.getElementById("q").value = "";
+      document.querySelectorAll("#who .chip, #prov .chip").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      render();
+    });
+    function openProgram(id) {
+      // From the calendar to a program's full card. Clear the search if it would hide the card.
+      if (!programs.some(function (p) { return p.id === id && matches(p); })) {
+        state.q = ""; state.who.clear(); state.prov.clear();
+        document.getElementById("q").value = "";
+        document.querySelectorAll("#who .chip, #prov .chip").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      }
+      state.view = "cards"; render();
+      var el = document.getElementById(id);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.focus({ preventScroll: true }); el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 1600); }
+    }
+    document.querySelectorAll(".view-btn").forEach(function (b) {
+      b.addEventListener("click", function () { state.view = b.dataset.view; render(); });
+    });
+    if (window.ProgramCalendar) {
+      ProgramCalendar.mount(document.getElementById("calendar-view"), {
+        onOpenProgram: openProgram,
+        onWeekChange: function (w) { state.week = w; render(); }
+      });
+    }
+    render();
+
+    // ---- RMP restaurants ----
+    var R = window.RMP || { restaurants: [], near_zips: [] };
+    var near = new Set(R.near_zips);
+    document.getElementById("rmp-asof").textContent = R.as_of || "";
+    var byZip = {};
+    R.restaurants.forEach(function (r) { byZip[r.zip] = (byZip[r.zip] || 0) + 1; });
+    var parts = R.near_zips.map(function (z) { return z + ": " + (byZip[z] || 0); });
+    document.getElementById("rmp-summary").innerHTML =
+      "<strong>" + R.restaurants.length + " participating restaurants in San Diego County.</strong> Near campus: " +
+      esc(parts.join(" · ")) + ". None are on campus (92093) or in La Jolla (92037).";
+
+    function renderR(q) {
+      var words = q ? q.split(/\s+/) : [];
+      var rows = R.restaurants.filter(function (r) {
+        var hay = (r.name + " " + r.address + " " + r.city + " " + r.zip).toLowerCase();
+        return words.every(function (w) { return hay.indexOf(w) >= 0; });
+      });
+      document.getElementById("rcount").textContent = "Showing " + rows.length + " of " + R.restaurants.length + " restaurants, campus-area zips first.";
+      document.getElementById("rbody").innerHTML = rows.slice(0, 300).map(function (r) {
+        return '<tr class="' + (near.has(r.zip) ? "near" : "") + '"><td>' + esc(r.name) + "</td><td>" + esc(r.address) +
+          "</td><td>" + esc(r.city) + '</td><td class="num">' + esc(r.zip) + "</td></tr>";
+      }).join("") + (rows.length > 300 ? '<tr><td colspan="4" class="muted">First 300 shown. Search to narrow down.</td></tr>' : "");
+    }
+    document.getElementById("rq").addEventListener("input", function (e) { renderR(e.target.value.trim().toLowerCase()); });
+    renderR("");
+  })();
+  </script>
+</body>
+</html>

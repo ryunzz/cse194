@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About & sources · Full Plate</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .principles { }
+    .principles li { margin-bottom: .6rem; }
+    /* Two columns filled top-to-bottom, split evenly (e.g. 15 + 15). Rows are set in the script below. */
+    .src-list { display: grid; grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; font-size: .92rem; overflow-wrap: anywhere; }
+    .src-list li { margin-bottom: .35rem; }
+    @media (max-width: 700px) { .src-list { grid-auto-flow: row; grid-template-columns: 1fr; grid-template-rows: none !important; } }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap">
+    <h1>About this data</h1>
+    <p class="lede">Full Plate collects public information about food programs, events, and resources for UC San Diego students. Our job is to make it easy to find and understand, not to tell anyone what to do.</p>
+
+    <h2>How we present information</h2>
+    <ol class="principles">
+      <li><strong>We report.</strong> We ensure the descriptions stay close to each program's official wording.</li>
+      <li><strong>Neutral order.</strong> Programs are listed alphabetically for organization purposes.</li>
+      <li><strong>We don't decide eligibility.</strong> The mentions filters reflect who each program's own text names. Only the program can confirm whether you qualify, and many have exceptions we don't list.</li>
+      <li><strong>Every claim has a source</strong>, linked on its card, with the date we last checked it. Anything we couldn't confirm is marked unconfirmed.</li>
+      <li><strong>Free food vs. food insecurity.</strong> Some resources are open to everyone. Others are meant for students facing hunger or financial hardship, and we label those plainly. We make no judgment about anyone who uses them or about the intentions of the organizations offering them.</li>
+      <li><strong>Open access.</strong> No login, no tracking, works on a phone, and works offline if you download the site.</li>
+    </ol>
+
+    <h2>Limitations</h2>
+    <ul class="principles">
+      <li>Program information was checked on 10/29/26 and reflects Fall 2026. Hours, amounts, and rules change.</li>
+      <li>The calendar and subscribable feed show Fall 2026 hours as published on 10/29/26, through Dec 12. Where a program doesn't publish exact times, we are transparent about it. Possible holiday closures are shown as unconfirmed.</li>
+      <li>We cover <span id="n-programs"></span> programs a UCSD student is likely to qualify for. That isn't an exhaustive list of programs.</li>
+      <li>The restaurant list comes from the state's published list and only covers San Diego County. Note that restaurants can join and leave the program.</li>
+      <li>The mentions tags are our reading of each program's eligibility text. If you spot a mistake, please tell us.</li>
+    </ul>
+
+    <h2>Sources</h2>
+  
+    <ul class="src-list" id="sources"></ul>
+
+    <h2>Corrections & maintenance</h2>
+    <p>The site is built from plain data files in our <a href="https://github.com/ryunzz/cse194">GitHub repository</a>. To report something outdated, open an issue there. Each program card shows the date it was last verified.</p>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="data-for-web/programs.js"></script>
+  <script src="data-for-web/rmp.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+  // builds source list in the about section
+  (function () {
+    var P = window.PROGRAMS || [];
+    document.getElementById("n-programs").textContent = P.length;
+    // Can add other section's sources here as well
+    var urls = new Set();
+    P.forEach(function (p) { p.source.forEach(function (u) { urls.add(u); }); });
+    (window.EXTRA_SOURCES || []).forEach(function (u) { urls.add(u); });
+    var list = Array.from(urls).sort();
+    var ul = document.getElementById("sources");
+    // Had 30 resources, divided so that there's 15 on each side 
+    ul.style.gridTemplateRows = "repeat(" + Math.ceil(list.length / 2) + ", auto)"; 
+    list.forEach(function (u) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = u; a.textContent = u.replace(/^https?:\/\/(www\.)?/, ""); a.target = "_blank"; a.rel = "noopener";
+      li.appendChild(a); ul.appendChild(li);
+    });
+  })();
+  </script>
+</body>
+</html>
