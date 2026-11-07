@@ -156,7 +156,8 @@
       u.value = abs;
     } else {
       [g, a].forEach(function (x) { x.removeAttribute("href"); x.setAttribute("aria-disabled", "true"); });
-      u.value = abs;
+      u.value = "";
+      u.placeholder = "https://your-site.vercel.app/calendar/food-programs.ics";
       box.querySelector(".sub-local").hidden = false;
     }
     box.querySelector(".sub-copy").addEventListener("click", function () {
