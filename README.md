@@ -1,4 +1,4 @@
-# Week 5: Food Program Student Access Research 
+# Week 6: Food Program Student Access Research 
 
 Here I'm trying to find every food program a UCSD student might qualify for, how they can enroll, and where it can be used.
 
@@ -8,4 +8,12 @@ Some highlights:
     <!-- - Nice to have to add later: confirm if these restaurants are still participating or open as of ```today's date```. -->
 - Compiled 11 food programs a UCSD student might qualify for, including CalFresh/EBT, Yes! Food, iTable, WIC, and off-campus options like Feeding San Diego (sources are listed per program in the csv).
     - What I did: organized who qualifies, how to apply, where each program can be used, hours, contact info, and sources into food-program-resources.csv inside the ```data``` directory, with a yes/no flag for programs meant for students facing food insecurity or homelessness.
-
+- Built the Food programs page so students can browse the 11 programs without reading the CSV (`docs/programs.html`).
+    - What I did: turned each program into a card showing who qualifies, how to apply, where to use it, hours, contact info, sources, and the date it was last verified. Added search plus filters for who a program mentions and provider type.
+- Added a weekly calendar view of program hours
+    - What I did: turned the hours in the csv into a week-by-week calendar, color-coded by ```help applying``` vs. ```get food```. Possible holiday closures are marked as unconfirmed, and times that aren't published are never guessed.
+    - Also added a calendar file students can subscribe to in Google or Apple Calendar to track these hours on their own (`docs/calendar/food-programs.ics`).
+- Added a searchable table of the 555 San Diego restaurants that accept CalFresh through RMP, with campus-area zip codes listed first.
+<!-- Nice to have: Maybe some kind of interactive map, hoovering which restaurant and a google map to it for easy transportaion?-->
+- Wrote an About page explaining how we present the data.
+- Set up potential shared site structure so each section of the project can add its own page (`docs/index.html`, `docs/_template.html`, `docs/assets/site.js`).
