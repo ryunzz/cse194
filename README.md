@@ -1,6 +1,8 @@
-# Week 6: Food Program Student Access Research 
+# Week 7: Food Program Student Access Research 
 
 Here I'm trying to find every food program a UCSD student might qualify for, how they can enroll, and where it can be used.
+
+Live site: https://full-plate-mu.vercel.app (no login, works on phones).
 
 Some highlights:
 - Found CalFresh Restaurant Meal Program, for people to buy prepared meals at approved participating restuarants via RMP ([source](https://www.cdss.ca.gov/rmp)).
@@ -17,3 +19,5 @@ Some highlights:
 <!-- Nice to have: Maybe some kind of interactive map, hoovering which restaurant and a google map to it for easy transportaion?-->
 - Wrote an About page explaining how we present the data.
 - Set up potential shared site structure so each section of the project can add its own page (`docs/index.html`, `docs/_template.html`, `docs/assets/site.js`).
+- Deployed the site on Vercel so anyone can open it from one link: https://full-plate-mu.vercel.app
+    - This also turns on the Google/Apple Calendar subscribe links, which need a public https URL.
