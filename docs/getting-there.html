@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting there · Full Plate</title>
+  <meta name="description" content="Bus, Trolley and campus shuttle lines near each food program location and CalFresh restaurant, with walk times and fares.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="assets/getting-there.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="wrap">
+    <h1>Getting there</h1>
+    <p class="lede">The bus, Trolley and campus shuttle lines near every food program location and CalFresh restaurant on this site, with walk times, how often each line runs, and what it costs.</p>
+
+    <div class="callout" id="fare-box"></div>
+
+    <section class="controls" aria-label="Filter locations">
+      <div>
+        <label class="control-label" for="q">Search places, lines or stops</label>
+        <input id="q" class="search" type="search" placeholder="Try: Malk Hall, Blue Line, 30, 92121, WIC…" autocomplete="off">
+      </div>
+      <div>
+        <span class="control-label" id="kind-label">Show</span>
+        <div class="chips" id="kind" role="group" aria-labelledby="kind-label"></div>
+      </div>
+      <div>
+        <span class="control-label" id="opt-label">Only places with…</span>
+        <div class="chips" id="opts" role="group" aria-labelledby="opt-label"></div>
+      </div>
+    </section>
+
+    <div class="result-line">
+      <p id="count" aria-live="polite" style="margin:0"></p>
+      <button class="linkbtn" id="clear" type="button" hidden>Clear filters</button>
+    </div>
+
+    <div id="map" class="gt-map" role="region" aria-label="Map of food locations and transit lines"></div>
+    <p id="map-fallback" class="empty" hidden>The map couldn't load (it needs an internet connection). Every location and line is still listed below.</p>
+    <div id="legend" class="gt-legend" aria-hidden="true"></div>
+
+    <div id="list" class="cards"></div>
+    <p class="gt-more-wrap"><button type="button" id="more" class="cal-btn" hidden>Show more</button></p>
+
+    <h2 id="method">How we worked this out</h2>
+    <div class="card gt-method" id="method-text"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="data-for-web/transit.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/getting-there.js"></script>
+</body>
+</html>

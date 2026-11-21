@@ -29,3 +29,24 @@ This is a working prototype of a feature that answers one question: **what can I
 Prototype repo: https://github.com/a2patil/ucsd-dining
 
 _Updated by Anika Patil, November 13, 2026_
+
+---
+
+## Getting there: transit access (`docs/getting-there.html`)
+
+For every place on the site (13 food program sites and the 555 CalFresh RMP restaurants), this page lists the bus, Trolley and campus shuttle lines that stop within about a 10-minute walk. For each line it shows the closest stop, the walk time, how many trips leave that stop on a typical weekday and Saturday (with first and last times), the fare, and whether the Triton U-Pass covers it. A map shows the places, the stops and the route lines near campus. Each program card on the Food programs page links to its places here.
+
+What I did:
+- Used the GTFS schedule feeds from MTS (bus, Rapid, Trolley) and Triton Transit (UCSD shuttles, including the free weekend Grocery Shuttle to Convoy), saved in `data/transit/`.
+- Got coordinates for restaurant and office addresses from the US Census batch geocoder (`data/geocoded-addresses.csv`). 538 of 555 restaurants matched; the 21 that didn't are listed without transit details.
+- Put the program sites in `data/locations.csv`. Campus buildings have no street address, so their `lat`/`lon` get entered by hand.
+- Encoded the fares in effect since Oct 1, 2026 in `FARES` at the top of `scripts/build_transit.py`.
+- Not included yet: **NCTD** (BREEZE 101 reaches UTC). To add it, drop its GTFS zip in `data/transit/` and rebuild.
+
+To update: replace a zip in `data/transit/` or edit `data/locations.csv`, then run
+```
+python3 scripts/build_transit.py
+```
+It writes `docs/data-for-web/transit.js`. Walk times are estimates (straight-line distance × 1.3, at 80 m per minute), and the page says so.
+
+_Updated by Luisa Lubbers Gonzalez, November 21, 2026_

@@ -1,0 +1,39 @@
+/* Getting there page. Uses the shared tokens from style.css. */
+.gt-map { height: 460px; border: 1px solid var(--border); border-radius: var(--radius); margin: .5rem 0 .5rem; background: var(--surface-2); z-index: 0; }
+@media (max-width: 600px) { .gt-map { height: 340px; } }
+.gt-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .85rem; color: var(--muted); margin: 0 0 1.25rem; }
+.gt-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+.gt-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 2px solid var(--surface); box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.gt-dot.program { background: #2f6b4f; }
+.gt-dot.rmp { background: #b5541c; }
+.gt-dot.stop { background: #fff; width: 9px; height: 9px; box-shadow: 0 0 0 2px #555; border: 0; }
+
+.gt-fares { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin: .6rem 0 .25rem; }
+.gt-fare { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: .5rem .7rem; }
+.gt-fare b { display: block; font-size: 1.15rem; }
+.gt-fare span { font-size: .85rem; color: var(--muted); }
+
+.gt-lines { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: .4rem; }
+.gt-lines th, .gt-lines td { padding: .4rem .5rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.gt-lines th { position: static; background: none; font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; }
+.gt-lines tr:last-child td { border-bottom: 0; }
+.gt-badge { display: inline-block; min-width: 2.2em; text-align: center; font-weight: 700; font-size: .82rem; padding: .1rem .45rem; border-radius: 6px; color: #fff; background: #555; white-space: nowrap; }
+.gt-sub { display: block; color: var(--muted); font-size: .83rem; }
+.gt-yes { color: var(--accent); font-weight: 600; }
+.gt-no { color: var(--note); font-weight: 600; }
+.gt-none { margin: .4rem 0 0; }
+.gt-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: .6rem; font-size: .92rem; }
+.gt-more-wrap { text-align: center; margin-top: 1rem; }
+.gt-method ul { margin: .25rem 0 .75rem; }
+.card.flash { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Leaflet popups follow the site theme */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }
+.leaflet-popup-content { margin: .7rem .9rem; font: .9rem/1.4 var(--font); }
+.leaflet-popup-content h4 { margin: 0 0 .3rem; font-size: .98rem; }
+.gt-pop-lines { display: flex; flex-wrap: wrap; gap: .25rem; margin: .3rem 0; }
+@media (max-width: 600px) {
+  .gt-lines .hide-sm { display: none; }
+  .gt-fares { grid-template-columns: 1fr 1fr; }
+  .gt-fare span { font-size: .8rem; }
+}
