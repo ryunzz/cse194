@@ -133,6 +133,9 @@
     ];
     var PROV = [["campus", "Campus"], ["federal/state", "Federal / State"], ["nonprofit", "Nonprofit"]];
     var PROV_LABEL = { "campus": "UCSD campus", "federal/state": "Federal / State", "nonprofit": "Nonprofit" };
+    // Programs with places on the Getting there page (names from data/locations.csv + RMP).
+    var HAS_PLACES = ["CalFresh (California SNAP / EBT)", "Basic Needs Free Food Distributions", "CSA Box Program (GPSA)",
+      "WIC", "Feeding San Diego", "Restaurant Meals Program (RMP)"];
     var WHO_LABEL = {}; WHO.forEach(function (w) { WHO_LABEL[w[0]] = w[1]; });
 
     var state = { q: "", who: new Set(), prov: new Set(), view: "calendar", week: null }; // remember which view and week are showing
@@ -207,6 +210,10 @@
         field("Who it's for", p.who_qualifies) +
         field("How to apply", p.how_to_apply) +
         field("Where to use it", p.where_usable) +
+        (HAS_PLACES.indexOf(p.name) >= 0
+          ? '<p class="field"><a href="getting-there.html?q=' + encodeURIComponent(p.name.toLowerCase()) +
+            (p.name.indexOf("Restaurant Meals") === 0 ? "&show=rmp" : "") + '">Getting there: bus, Trolley &amp; shuttle lines nearby →</a></p>'
+          : "") +
         (more ? '<details class="more"><summary>Rules, hours & contact</summary>' + more + "</details>" : "") +
         '<details class="more"><summary>Sources (' + p.source.length + ")</summary><ul class=\"sources\">" + src + "</ul></details>" +
         "</article>";

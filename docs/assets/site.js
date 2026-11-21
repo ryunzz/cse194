@@ -16,7 +16,7 @@ window.SECTIONS = [
     blurb: "Pantries and other places to get food on and near campus." },
   { title: "Nutrition & dietary info", href: null,
     blurb: "What's actually served: dietary and allergen notes for events." },
-  { title: "Getting there", href: null,
+  { title: "Getting there", href: "getting-there.html",
     blurb: "Bus routes, cost, and distance to each food location." },
 ];
 
