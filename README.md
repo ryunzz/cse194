@@ -1,4 +1,4 @@
-# Week 7: Food Program Student Access Research 
+# Week 8: Food Program Student Access Research 
 
 Here I'm trying to find every food program a UCSD student might qualify for, how they can enroll, and where it can be used.
 
@@ -21,7 +21,11 @@ Some highlights:
 - Set up potential shared site structure so each section of the project can add its own page (`docs/index.html`, `docs/_template.html`, `docs/assets/site.js`).
 - Deployed the site on Vercel so anyone can open it from one link: https://full-plate-mu.vercel.app
     - This also turns on the Google/Apple Calendar subscribe links, which need a public https URL.
+    - To deploy after pushing changes: ```npx vercel --prod ```
 
+*Last Updated 11/22/2026 by Emily Chen*
+
+---
 ### Prototype: Triton Plate (campus dining "open now" finder) 
 
 This is a working prototype of a feature that answers one question: **what can I eat on campus right now?** It pulls UC San Diego's public dining menus once a day and shows only the stations that are open now and will stay open at least 30 more minutes. For each dish it shows the meal being served right now and when that station closes, plus the walk time, price, calories, fat, protein, diet tags (vegetarian, vegan) and allergens. You can filter by diet, maximum walk time, price, protein and low fat, and avoid specific allergens. Tapping "Log it" adds a dish to a daily log that totals calories, protein, fat and spending against your goals. Values HDH doesn't publish show as "unknown" instead of being guessed, and the app always shows how fresh the menu data is.
