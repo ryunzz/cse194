@@ -26,7 +26,23 @@ window.PROGRAMS = [
    "parent"
   ],
   "excludes": [],
-  "id": "basic-needs-emergency-grant"
+  "id": "basic-needs-emergency-grant",
+  "options": {
+   "needs": [
+    "money",
+    "food",
+    "housing"
+   ],
+   "when": "week",
+   "requires": [],
+   "excludes": [],
+   "open_to": "students",
+   "access": [
+    "virtual"
+   ],
+   "caveats": {},
+   "gist": "Emergency money for rent, deposits, food, or transportation. Amount decided case by case."
+  }
  },
  {
   "name": "Basic Needs Free Food Distributions",
@@ -49,7 +65,19 @@ window.PROGRAMS = [
    "everyone"
   ],
   "excludes": [],
-  "id": "basic-needs-free-food-distributions"
+  "id": "basic-needs-free-food-distributions",
+  "options": {
+   "needs": [
+    "food"
+   ],
+   "when": "ongoing",
+   "requires": [],
+   "excludes": [],
+   "open_to": "everyone",
+   "access": [],
+   "caveats": {},
+   "gist": "Walk-up produce and shelf-stable food at Malk Hall. {next}"
+  }
  },
  {
   "name": "CalFresh (California SNAP / EBT)",
@@ -84,7 +112,27 @@ window.PROGRAMS = [
    "international",
    "undocumented"
   ],
-  "id": "calfresh-california-snap-ebt"
+  "id": "calfresh-california-snap-ebt",
+  "options": {
+   "needs": [
+    "food"
+   ],
+   "when": "week",
+   "requires": [],
+   "excludes": [
+    "international",
+    "undocumented"
+   ],
+   "open_to": "",
+   "access": [
+    "virtual"
+   ],
+   "caveats": {
+    "mealplan": "Not eligible if your dining plan covers more than half your meals.",
+    "grad": "Grad students need to meet one exemption, like work-study or 20 hours a week of work."
+   },
+   "gist": "Monthly grocery money on an EBT card, up to $306 for one person. Decisions in up to 30 days, or 3 if expedited."
+  }
  },
  {
   "name": "CSA Box Program (GPSA)",
@@ -109,7 +157,21 @@ window.PROGRAMS = [
    "grad"
   ],
   "excludes": [],
-  "id": "csa-box-program-gpsa"
+  "id": "csa-box-program-gpsa",
+  "options": {
+   "needs": [
+    "food"
+   ],
+   "when": "ongoing",
+   "requires": [
+    "grad"
+   ],
+   "excludes": [],
+   "open_to": "",
+   "access": [],
+   "caveats": {},
+   "gist": "A weekly box of 5–6 produce items, free or discounted based on your application."
+  }
  },
  {
   "name": "Feeding San Diego",
@@ -134,7 +196,19 @@ window.PROGRAMS = [
    "everyone"
   ],
   "excludes": [],
-  "id": "feeding-san-diego"
+  "id": "feeding-san-diego",
+  "options": {
+   "needs": [
+    "food"
+   ],
+   "when": "today",
+   "requires": [],
+   "excludes": [],
+   "open_to": "everyone",
+   "access": [],
+   "caveats": {},
+   "gist": "Free grocery marketplace on Waples St, once a month per household. Walk-ins welcome; reserving skips the wait."
+  }
  },
  {
   "name": "iTable",
@@ -158,7 +232,21 @@ window.PROGRAMS = [
    "international"
   ],
   "excludes": [],
-  "id": "itable"
+  "id": "itable",
+  "options": {
+   "needs": [
+    "food"
+   ],
+   "when": "week",
+   "requires": [
+    "international"
+   ],
+   "excludes": [],
+   "open_to": "",
+   "access": [],
+   "caveats": {},
+   "gist": "Grocery e-cards for short-term emergencies. First-time applicants get priority."
+  }
  },
  {
   "name": "Restaurant Meals Program (RMP)",
@@ -183,7 +271,25 @@ window.PROGRAMS = [
    "special"
   ],
   "excludes": [],
-  "id": "restaurant-meals-program-rmp"
+  "id": "restaurant-meals-program-rmp",
+  "options": {
+   "needs": [
+    "food"
+   ],
+   "when": "ongoing",
+   "requires": [
+    "unhoused",
+    "senior"
+   ],
+   "excludes": [
+    "international",
+    "undocumented"
+   ],
+   "open_to": "",
+   "access": [],
+   "caveats": {},
+   "gist": "Use CalFresh for prepared meals at participating restaurants. Every household member must qualify."
+  }
  },
  {
   "name": "San Diego Food Bank",
@@ -207,7 +313,19 @@ window.PROGRAMS = [
    "everyone"
   ],
   "excludes": [],
-  "id": "san-diego-food-bank"
+  "id": "san-diego-food-bank",
+  "options": {
+   "needs": [
+    "food"
+   ],
+   "when": "today",
+   "requires": [],
+   "excludes": [],
+   "open_to": "everyone",
+   "access": [],
+   "caveats": {},
+   "gist": "Find an emergency grocery site near you by zip, day, and distance."
+  }
  },
  {
   "name": "Swipe Out Hunger",
@@ -231,7 +349,21 @@ window.PROGRAMS = [
    "mealplan"
   ],
   "excludes": [],
-  "id": "swipe-out-hunger"
+  "id": "swipe-out-hunger",
+  "options": {
+   "needs": [
+    "food"
+   ],
+   "when": "ongoing",
+   "requires": [
+    "mealplan"
+   ],
+   "excludes": [],
+   "open_to": "",
+   "access": [],
+   "caveats": {},
+   "gist": "Donated dining dollars for students running low. Fall 2026 status unconfirmed."
+  }
  },
  {
   "name": "WIC",
@@ -256,7 +388,21 @@ window.PROGRAMS = [
    "parent"
   ],
   "excludes": [],
-  "id": "wic"
+  "id": "wic",
+  "options": {
+   "needs": [
+    "food"
+   ],
+   "when": "week",
+   "requires": [
+    "parent"
+   ],
+   "excludes": [],
+   "open_to": "",
+   "access": [],
+   "caveats": {},
+   "gist": "Free healthy foods and nutrition support during pregnancy and for kids under 5."
+  }
  },
  {
   "name": "Yes! Food",
@@ -282,6 +428,20 @@ window.PROGRAMS = [
    "undocumented"
   ],
   "excludes": [],
-  "id": "yes-food"
+  "id": "yes-food",
+  "options": {
+   "needs": [
+    "food"
+   ],
+   "when": "week",
+   "requires": [
+    "undocumented"
+   ],
+   "excludes": [],
+   "open_to": "",
+   "access": [],
+   "caveats": {},
+   "gist": "$50–$200 a month in grocery e-gift cards. Doesn't affect financial aid."
+  }
  }
 ];
