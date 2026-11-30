@@ -37,6 +37,19 @@ var EXTRA_NAV = [{ title: "About & sources", href: "about.html" }];
     return a;
   }
 
+  // "Skip to content" link: the first thing a keyboard user reaches on every page.
+  var main = document.querySelector("main");
+  if (main) {
+    if (!main.id) {
+      main.id = "main";
+    }
+    var skip = document.createElement("a");
+    skip.className = "skip-link";
+    skip.href = "#" + main.id;
+    skip.textContent = "Skip to content";
+    document.body.insertBefore(skip, document.body.firstChild);
+  }
+
   var header = document.getElementById("site-header");
   if (header) {
     header.className = "site-header";
@@ -64,6 +77,8 @@ var EXTRA_NAV = [{ title: "About & sources", href: "about.html" }];
        "<p><strong>Full Plate</strong> is a CSE 194 student project at UC San Diego. " +
        "It summarizes public information and does not determine eligibility for any program. " +
        "Always confirm with the program before you rely on it.</p>" +
+       "<p>AI disclosure: we used AI tools (Claude) to help write code, organize data, and edit text. " +
+       "The team checked every program detail against its official source.</p>" +
        // added this so that this hyperlink isn't redundant
        (here === "about" ? "" :
          '<p><a href="about.html">See how we presented our data, the limitations, and the sources we used.</a></p>') +

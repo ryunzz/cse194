@@ -8,15 +8,16 @@
   <style>
     .principles { }
     .principles li { margin-bottom: .6rem; }
-    /* Two columns filled top-to-bottom, split evenly (e.g. 15 + 15). Rows are set in the script below. */
-    .src-list { display: grid; grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; font-size: .92rem; overflow-wrap: anywhere; }
-    .src-list li { margin-bottom: .35rem; }
-    @media (max-width: 700px) { .src-list { grid-auto-flow: row; grid-template-columns: 1fr; grid-template-rows: none !important; } }
+    /* Sources are grouped by section; each entry names what it is, then links to it. */
+    .src-group h3 { font-size: 1.02rem; margin: 1.25rem 0 .4rem; }
+    .src-list { font-size: .95rem; overflow-wrap: anywhere; }
+    .src-list li { margin-bottom: .45rem; }
+    .src-list .src-links { display: block; font-size: .88rem; }
   </style>
 </head>
 <body>
   <header id="site-header"></header>
-  <main class="wrap">
+  <main class="wrap" id="main" tabindex="-1">
     <h1>About this data</h1>
     <p class="lede">Full Plate collects public information about food programs, events, and resources for UC San Diego students. Our job is to make it easy to find and understand.</p>
 
@@ -40,34 +41,118 @@
     </ul>
 
     <h2>Sources</h2>
-  
-    <ul class="src-list" id="sources"></ul>
+    <p class="muted"><span id="n-sources"></span> sources, grouped by the part of the site they support. Each program card also links its own sources.</p>
+    <div id="sources"></div>
+
+    <h2>Accessibility</h2>
+    <p>We want everyone to be able to use Full Plate, including people with color blindness, people who use a keyboard or screen reader, and people on phones.</p>
+    <ul class="principles">
+      <li><strong>Color is never the only cue.</strong> Calendar sessions say "Help applying" or "Get food" in words, map markers differ by shape (blue squares for program sites, orange circles for restaurants), selected filters show a ✓, and campus-area restaurants are tagged "Near campus". The map colors come from a palette made to be told apart with common types of color blindness.</li>
+      <li><strong>Readable contrast</strong> in light and dark mode. The site follows your device's setting.</li>
+      <li><strong>Keyboard access.</strong> A "Skip to content" link comes first on every page, every control shows a focus outline, and the map can be skipped. Everything on the map is also in the list below it.</li>
+      <li><strong>Less motion.</strong> If your device is set to reduce motion, the site jumps instead of scrolling smoothly and doesn't animate.</li>
+      <li>Links that open a new tab are marked with ↗.</li>
+    </ul>
+    <p>If something is hard to use, please tell us by opening an issue on our <a href="https://github.com/ryunzz/cse194/issues">GitHub repository</a>.</p>
+
+    <h2>AI use</h2>
+    <p>We used AI tools (Claude) to help write and debug the site's code, convert and organize the data files, and edit text for clarity. Program details, hours, and eligibility wording were checked by the team against each program's official source, which is linked on every card.</p>
 
     <h2>Corrections & maintenance</h2>
-    <p>The site is built from plain data files in our <a href="https://github.com/ryunzz/cse194">GitHub repository</a>. To report something outdated, open an issue there. Each program card shows the date it was last verified.</p>
+    <ul class="principles">
+      <!-- TODO (team): update this date whenever the site's data changes. -->
+      <li><strong>Last updated:</strong> November 26, 2026. Each program card shows the date it was last verified.</li>
+      <!-- TODO (team): confirm the plan after the course and edit this sentence. -->
+      <li><strong>After the course:</strong> [Team to confirm: whether Full Plate will keep being updated after Fall 2026.]</li>
+      <li><strong>Questions or corrections:</strong> open an issue on our <a href="https://github.com/ryunzz/cse194/issues">GitHub repository</a>. <!-- TODO (team): add the designated contact email here too. --></li>
+    </ul>
+    <p>The site is built from plain data files in the repository, so a correction only needs one file edited.</p>
   </main>
   <footer id="site-footer"></footer>
   <script src="data-for-web/programs.js"></script>
   <script src="data-for-web/rmp.js"></script>
   <script src="assets/site.js"></script>
   <script>
-  // builds source list in the about section
+  // Builds the grouped source list on the About page.
   (function () {
     var P = window.PROGRAMS || [];
     document.getElementById("n-programs").textContent = P.length;
-    // Can add other section's sources here as well
-    var urls = new Set();
-    P.forEach(function (p) { p.source.forEach(function (u) { urls.add(u); }); });
-    (window.EXTRA_SOURCES || []).forEach(function (u) { urls.add(u); });
-    var list = Array.from(urls).sort();
-    var ul = document.getElementById("sources");
-    // Had 30 resources, divided so that there's 15 on each side 
-    ul.style.gridTemplateRows = "repeat(" + Math.ceil(list.length / 2) + ", auto)"; 
-    list.forEach(function (u) {
-      var li = document.createElement("li"), a = document.createElement("a");
-      a.href = u; a.textContent = u.replace(/^https?:\/\/(www\.)?/, ""); a.target = "_blank"; a.rel = "noopener";
-      li.appendChild(a); ul.appendChild(li);
+
+    // Sources for other parts of the site. Add one entry per source: a title and its URL.
+    var OTHER_GROUPS = [
+      { title: "CalFresh restaurants (Restaurant Meals Program)", items: [
+        { title: "California Department of Social Services: Restaurant Meals Program and participating restaurant list", url: "https://www.cdss.ca.gov/rmp" }
+      ] },
+      { title: "Getting there (transit)", items: [
+        { title: "MTS fares", url: "https://www.sdmts.com/fares" },
+        { title: "UC San Diego Transportation: Triton U-Pass", url: "https://transportation.ucsd.edu/commute/transit/u-pass.html" },
+        { title: "UC San Diego Transportation: campus shuttles", url: "https://transportation.ucsd.edu/campus/shuttles/" },
+        { title: "NCTD fare change notice", url: "https://gonctd.com/alerts/fare-change/" },
+        { title: "US Census Bureau batch geocoder (restaurant and office coordinates)", url: "https://geocoding.geo.census.gov/geocoder/" },
+        { title: "OpenStreetMap (map tiles)", url: "https://www.openstreetmap.org/copyright" }
+      ] }
+    ];
+
+    function short(u) {
+      return u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+    }
+    function linkTo(url, text) {
+      var a = document.createElement("a");
+      a.href = url;
+      a.textContent = text;
+      a.target = "_blank";
+      a.rel = "noopener";
+      return a;
+    }
+    function group(title, rows) {
+      var wrap = document.createElement("section");
+      wrap.className = "src-group";
+      var h = document.createElement("h3");
+      h.textContent = title;
+      var ul = document.createElement("ul");
+      ul.className = "src-list";
+      rows.forEach(function (row) {
+        ul.appendChild(row);
+      });
+      wrap.appendChild(h);
+      wrap.appendChild(ul);
+      return wrap;
+    }
+
+    var seen = new Set();
+    var box = document.getElementById("sources");
+
+    // Food programs: one line per program, with that program's source links under its name.
+    var programRows = P.map(function (p) {
+      var li = document.createElement("li");
+      var name = document.createElement("strong");
+      name.textContent = p.name;
+      li.appendChild(name);
+      var links = document.createElement("span");
+      links.className = "src-links";
+      p.source.forEach(function (u, i) {
+        seen.add(u);
+        if (i > 0) {
+          links.appendChild(document.createTextNode(" · "));
+        }
+        links.appendChild(linkTo(u, short(u)));
+      });
+      li.appendChild(links);
+      return li;
     });
+    box.appendChild(group("Food programs", programRows));
+
+    OTHER_GROUPS.forEach(function (g) {
+      var rows = g.items.map(function (it) {
+        seen.add(it.url);
+        var li = document.createElement("li");
+        li.appendChild(linkTo(it.url, it.title));
+        return li;
+      });
+      box.appendChild(group(g.title, rows));
+    });
+
+    document.getElementById("n-sources").textContent = seen.size;
   })();
   </script>
 </body>

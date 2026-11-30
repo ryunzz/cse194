@@ -10,7 +10,7 @@
 <body>
   <header id="site-header"></header>
 
-  <main class="wrap">
+  <main class="wrap" id="main" tabindex="-1">
     <h1>Food programs</h1>
     <p class="lede">Campus, state, and nonprofit programs that help pay for or provide food, with who each one says it serves, how to apply, and where you can use it.</p>
     <div class="callout">
@@ -107,7 +107,7 @@
         <tbody id="rbody"></tbody>
       </table>
     </div>
-    <p class="muted" style="font-size:.85rem;margin-top:.5rem">Highlighted rows are in campus-area zips. Source: <a href="https://www.cdss.ca.gov/rmp">CDSS participating restaurant list</a>, San Diego County rows, as of <span id="rmp-asof"></span>. Restaurants join and leave the program, so call ahead.</p>
+    <p class="muted" style="font-size:.85rem;margin-top:.5rem">Rows tagged "Near campus" are in campus-area zips. Source: <a href="https://www.cdss.ca.gov/rmp">CDSS participating restaurant list</a>, San Diego County rows, as of <span id="rmp-asof"></span>. Restaurants join and leave the program, so call ahead.</p>
     </div>
   </main>
 
@@ -282,7 +282,14 @@
       }
       state.view = "cards"; render();
       var el = document.getElementById(id);
-      if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.focus({ preventScroll: true }); el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 1600); }
+      if (el) {
+        // Jump instead of smooth-scrolling when the "reduce motion" system setting is on.
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        el.focus({ preventScroll: true });
+        el.classList.add("flash");
+        setTimeout(function () { el.classList.remove("flash"); }, 1600);
+      }
     }
     document.querySelectorAll(".view-btn").forEach(function (b) {
       b.addEventListener("click", function () { state.view = b.dataset.view; render(); });
@@ -314,8 +321,11 @@
       });
       document.getElementById("rcount").textContent = "Showing " + rows.length + " of " + R.restaurants.length + " restaurants, campus-area zips first.";
       document.getElementById("rbody").innerHTML = rows.slice(0, 300).map(function (r) {
-        return '<tr class="' + (near.has(r.zip) ? "near" : "") + '"><td>' + esc(r.name) + "</td><td>" + esc(r.address) +
-          "</td><td>" + esc(r.city) + '</td><td class="num">' + esc(r.zip) + "</td></tr>";
+        var isNear = near.has(r.zip);
+        // "Near campus" is written out as text, so it doesn't rely on the row's background color alone.
+        var nearTag = isNear ? ' <span class="tag near-tag">Near campus</span>' : "";
+        return '<tr class="' + (isNear ? "near" : "") + '"><td>' + esc(r.name) + "</td><td>" + esc(r.address) +
+          "</td><td>" + esc(r.city) + '</td><td class="num">' + esc(r.zip) + nearTag + "</td></tr>";
       }).join("") + (rows.length > 300 ? '<tr><td colspan="4" class="muted">First 300 shown. Search to narrow down.</td></tr>' : "");
     }
     document.getElementById("rq").addEventListener("input", function (e) { renderR(e.target.value.trim().toLowerCase()); });

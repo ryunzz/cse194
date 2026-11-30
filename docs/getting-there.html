@@ -12,7 +12,7 @@
 <body>
   <header id="site-header"></header>
 
-  <main class="wrap">
+  <main class="wrap" id="main" tabindex="-1">
     <h1>Getting there</h1>
     <p class="lede">The bus, Trolley and campus shuttle lines near every food program location and CalFresh restaurant on this site, with walk times, how often each line runs, and what it costs.</p>
 
@@ -38,11 +38,12 @@
       <button class="linkbtn" id="clear" type="button" hidden>Clear filters</button>
     </div>
 
+    <a class="gt-skip" href="#list">Skip the map and go to the list of places</a>
     <div id="map" class="gt-map" role="region" aria-label="Map of food locations and transit lines"></div>
     <p id="map-fallback" class="empty" hidden>The map couldn't load (it needs an internet connection). Every location and line is still listed below.</p>
-    <div id="legend" class="gt-legend" aria-hidden="true"></div>
+    <div id="legend" class="gt-legend"></div>
 
-    <div id="list" class="cards"></div>
+    <div id="list" class="cards" tabindex="-1"></div>
     <p class="gt-more-wrap"><button type="button" id="more" class="cal-btn" hidden>Show more</button></p>
 
     <h2 id="method">How we worked this out</h2>

@@ -1,3 +1,80 @@
+# Full Plate
+
+Full Plate gathers food programs, program hours, CalFresh restaurants, and transit directions for UC San Diego students in one place. It reports what each program's own pages say, such as who it serves, how to apply, where to use it, and when it's open, so students can decide what fits them. It does not decide eligibility.
+
+**Live site:** https://full-plate-mu.vercel.app (no login, works on phones)
+
+## Run it yourself
+
+You need a web browser. Python 3.9 or newer is only needed for options B and C. Nothing needs to be installed.
+
+**A. Open the files directly**
+1. Download or clone this repository: `git clone https://github.com/ryunzz/cse194.git`
+2. Open `cse194/docs/index.html` in your browser (double-click it).
+
+Everything works this way except the map tiles on "Getting there", which need an internet connection, and the Google/Apple calendar subscribe buttons, which only work on the live site. You can still use "Download .ics".
+
+**B. Run a local server (closest to the live site)**
+```
+cd cse194
+python3 -m http.server -d docs 8000
+```
+Then open http://localhost:8000 in your browser. Press Ctrl+C in the terminal to stop the server.
+
+**C. Rebuild the data after editing a CSV in `data/`**
+```
+cd cse194
+python3 scripts/build_data.py
+python3 scripts/build_transit.py
+```
+`build_data.py` writes `docs/data-for-web/programs.js`, `rmp.js`, `schedule.js` and `docs/calendar/food-programs.ics`. `build_transit.py` writes `docs/data-for-web/transit.js`. Reload the page to see the changes.
+
+## What's on the site
+
+| Page | What it shows |
+|---|---|
+| Food programs (`docs/programs.html`) | 11 programs as cards with search and filters, a weekly calendar of program hours, a subscribable calendar feed, and a searchable list of 555 San Diego CalFresh restaurants |
+| Getting there (`docs/getting-there.html`) | Bus, Trolley and shuttle lines near each program site and restaurant, with walk times, trips per day, and fares, plus a map |
+| About & sources (`docs/about.html`) | How we present information, limitations, all sources, accessibility, AI use, and maintenance |
+
+## Limitations
+
+- Program information was checked on 10/29/26 and reflects Fall 2026. Hours, amounts, and rules change.
+- The calendar covers Fall 2026 hours through Dec 12. When a program doesn't publish exact times, the site says so instead of guessing. Possible holiday closures are marked unconfirmed.
+- The 11 programs are the ones a UCSD student is most likely to qualify for. This is not a complete list.
+- The "mentions" filters are our reading of each program's eligibility text, not an eligibility decision.
+- The restaurant list comes from the state's published list, covers San Diego County only, and changes as restaurants join and leave.
+- Transit walk times are estimates (straight-line distance × 1.3). NCTD lines are not included. A few restaurant addresses couldn't be placed on the map, so they have no transit details.
+
+## Accessibility
+
+Color is never the only way information is shown. Calendar sessions are labeled in words, map markers differ by shape and use a color-blind-safe palette, selected filters show a ✓, and campus-area restaurants are tagged "Near campus". The site also has a skip link, visible focus outlines, light and dark mode, and support for the "reduce motion" setting. See the About page for details.
+
+## Sources
+
+The full list (30+ sources, grouped by section) is on the [About & sources page](https://full-plate-mu.vercel.app/about). Each program's sources are also in the `source` column of `data/food-program-resources.csv`.
+
+## Maintenance
+
+<!-- TODO (team): update the date, confirm the plan after the course, and fill in the contact. -->
+- **Last updated:** November 26, 2026
+- **After the course:** [Team to confirm: whether Full Plate will keep being updated after Fall 2026.]
+- **Questions or issues:** open an issue at https://github.com/ryunzz/cse194/issues
+
+## Designated contact for course staff
+
+<!-- TODO (team): required by the final rubric. -->
+- **Name:** [TODO]
+- **Email:** [TODO]
+
+## AI disclosure
+
+We used AI tools (Claude) to help write and debug the site's code, convert and organize the data files, and edit text for clarity. The team checked program details, hours, and eligibility wording against each program's official source. A copy of an AI conversation is included with our final submission.
+
+---
+
+# Section notes
+
 # Week 8: Food Program Student Access Research 
 
 Here I'm trying to find every food program a UCSD student might qualify for, how they can enroll, and where it can be used.

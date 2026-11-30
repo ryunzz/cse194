@@ -1,0 +1,39 @@
+# Runs on every pull request and every push to the default branch.
+# Level 1: fails if someone edited a CSV in data/ but didn't re-run the build script.
+# Level 2: reports dead links in the site (non-blocking for now; some
+#          official sites block automated checkers, so review the report by hand).
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches: [food-program, main]
+  workflow_dispatch:
+
+jobs:
+  data-up-to-date:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild docs/data-for-web and docs/calendar from data/*.csv
+        run: python3 scripts/build_data.py
+      - name: Fail if generated files are stale
+        run: |
+          if ! git diff --exit-code -- docs/data-for-web docs/calendar && [ -z "$(git status --porcelain -- docs/data-for-web docs/calendar)" ]; then
+            echo "::error::docs/data-for-web or docs/calendar is out of date. Run 'python3 scripts/build_data.py' and commit the result."
+            exit 1
+          fi
+
+  links:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links in docs/
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-concurrency 4 --accept 200,204,403,429 'docs/**/*.html' 'docs/data-for-web/*.js'
+          fail: true

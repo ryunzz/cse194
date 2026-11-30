@@ -1,0 +1,4 @@
+# Only upload the built site to Vercel
+/*
+!/docs
+!/vercel.json

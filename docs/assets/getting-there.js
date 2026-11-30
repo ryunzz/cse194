@@ -28,11 +28,25 @@
   // ---- route display helpers ---------------------------------------------
   var AGENCY_COLOR = { "Triton Transit": "#c69214" };
   function routeColor(r) { return r.color || AGENCY_COLOR[r.agency] || "#4a5568"; }
+  // WCAG relative luminance of a #rrggbb color (0 = black, 1 = white).
+  function luminance(h) {
+    var chans = [0, 2, 4].map(function (i) {
+      var c = parseInt(h.substr(i, 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * chans[0] + 0.7152 * chans[1] + 0.0722 * chans[2];
+  }
+  // Pick dark or white badge text, whichever has the higher WCAG contrast ratio on this background.
   function textOn(hex) {
     var h = hex.replace("#", "");
-    if (h.length !== 6) return "#fff";
-    var r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16);
-    return (0.299 * r + 0.587 * g + 0.114 * b) > 160 ? "#111" : "#fff";
+    if (h.length !== 6) {
+      return "#fff";
+    }
+    var bg = luminance(h);
+    // #111 has luminance of about 0.0056
+    var onDark = (bg + 0.05) / (0.0056 + 0.05);
+    var onWhite = 1.05 / (bg + 0.05);
+    return onDark >= onWhite ? "#111" : "#fff";
   }
   function routeLabel(r) {
     if (r.short === "Blue") return "Blue";
@@ -180,6 +194,13 @@
   }
 
   // ---- map -------------------------------------------------------------------
+  // Color-blind-safe marker colors (Okabe-Ito orange here, blue for program squares in getting-there.css).
+  // Shape differs too: squares for programs, circles for restaurants.
+  var RMP_COLOR = "#E69F00";
+  // Respect the "reduce motion" system setting when scrolling to a place.
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scrollBehavior = reduceMotion ? "auto" : "smooth";
+
   var map = null, markerLayer, lineLayer, stopLayer, markers = {};
   if (window.L && L.map) {
     try {
@@ -202,10 +223,10 @@
     document.getElementById("map-fallback").hidden = false;
   } else {
     document.getElementById("legend").innerHTML =
-      '<span><i class="gt-dot program"></i>Food program site</span>' +
-      '<span><i class="gt-dot rmp"></i>CalFresh restaurant</span>' +
-      '<span><i class="gt-dot stop"></i>Transit stop (zoom in)</span>' +
-      "<span>Colored lines: bus, Trolley and shuttle routes that serve the places shown</span>";
+      '<span><i class="gt-dot program" aria-hidden="true"></i>Food program site (blue square)</span>' +
+      '<span><i class="gt-dot rmp" aria-hidden="true"></i>CalFresh restaurant (orange circle)</span>' +
+      '<span><i class="gt-dot stop" aria-hidden="true"></i>Transit stop (zoom in)</span>' +
+      "<span>Colored lines: bus, Trolley and shuttle routes that serve the places shown. Hover a line to see its name.</span>";
   }
 
   function popup(L) {
@@ -223,10 +244,24 @@
     var routes = {}, stops = {}, pts = [];
     shown.forEach(function (L) {
       if (L.lat == null) return;
-      var m = window.L.circleMarker([L.lat, L.lon], {
-          radius: L.kind === "program" ? 8 : 6, weight: 2, color: "#fff",
-          fillColor: L.kind === "program" ? "#2f6b4f" : "#b5541c", fillOpacity: 0.95
+      var m;
+      if (L.kind === "program") {
+        // Program sites: a larger blue square, so they differ from restaurants by shape, not only color.
+        m = window.L.marker([L.lat, L.lon], {
+          icon: window.L.divIcon({ className: "gt-marker-program", iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -8] }),
+          title: L.name,
+          alt: "Food program site: " + L.name,
+          zIndexOffset: 1000
         });
+      } else {
+        m = window.L.circleMarker([L.lat, L.lon], {
+          radius: 6,
+          weight: 2,
+          color: "#fff",
+          fillColor: RMP_COLOR,
+          fillOpacity: 0.95
+        });
+      }
       m.bindPopup(popup(L)).addTo(markerLayer);
       markers[L.id] = m;
       pts.push([L.lat, L.lon]);
@@ -280,11 +315,11 @@
     if (openPopup && map && markers[id]) {
       map.setView([L.lat, L.lon], Math.max(map.getZoom(), 16));
       markers[id].openPopup();
-      document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("map").scrollIntoView({ behavior: scrollBehavior, block: "center" });
     } else {
       var el = document.getElementById("loc-" + id);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.scrollIntoView({ behavior: scrollBehavior, block: "start" });
         el.focus({ preventScroll: true });
         el.classList.add("flash");
         setTimeout(function () { el.classList.remove("flash"); }, 1600);

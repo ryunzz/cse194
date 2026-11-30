@@ -77,6 +77,8 @@
     var time = s.start ? fmtRange(s.start, s.end) : (s.when.charAt(0).toUpperCase() + s.when.slice(1)) + " · time not published";
     return '<button type="button" class="session kind-' + s.kind + (s.mode === "virtual" ? " is-virtual" : "") +
       (o.maybeClosed ? " maybe-closed" : "") + (s.start ? "" : " untimed") + '" data-slot="' + esc(s.id) + '" data-date="' + o.iso + '">' +
+      // The session type is written out (not only shown by color) so it reads with any kind of color vision.
+      '<span class="session-kind">' + esc(KIND[s.kind] || "") + "</span>" +
       '<span class="session-time">' + esc(time) + "</span>" +
       '<span class="session-title">' + esc(s.title) + "</span>" +
       '<span class="session-place">' + esc(place(s)) + "</span>" +

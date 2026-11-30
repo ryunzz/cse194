@@ -4,8 +4,10 @@
 .gt-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .85rem; color: var(--muted); margin: 0 0 1.25rem; }
 .gt-legend span { display: inline-flex; align-items: center; gap: .35rem; }
 .gt-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 2px solid var(--surface); box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
-.gt-dot.program { background: #2f6b4f; }
-.gt-dot.rmp { background: #b5541c; }
+/* Color-blind-safe pair (Okabe-Ito blue/orange). Programs are squares, restaurants circles, so shape also tells them apart. */
+.gt-dot.program { background: #0072B2; border-radius: 2px; width: 13px; height: 13px; }
+.gt-dot.rmp { background: #E69F00; }
+.gt-marker-program { background: #0072B2; border: 2px solid #fff; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.45); }
 .gt-dot.stop { background: #fff; width: 9px; height: 9px; box-shadow: 0 0 0 2px #555; border: 0; }
 
 .gt-fares { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin: .6rem 0 .25rem; }
@@ -26,6 +28,7 @@
 .gt-more-wrap { text-align: center; margin-top: 1rem; }
 .gt-method ul { margin: .25rem 0 .75rem; }
 .card.flash { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gt-skip { display: inline-block; margin: .25rem 0; font-size: .9rem; }
 
 /* Leaflet popups follow the site theme */
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }
