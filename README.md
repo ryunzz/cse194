@@ -131,3 +131,19 @@ python3 scripts/build_transit.py
 It writes `docs/data-for-web/transit.js`. Walk times are estimates (straight-line distance × 1.3, at 80 m per minute), and the page says so.
 
 _Updated by Luisa Lubbers Gonzalez, November 21, 2026_
+---
+
+## Find my options (`docs/options.html`)
+
+A filter page that sorts everything on the site, food programs plus housing, money, clothing, and 211, into a plan: **Today**, **This week**, and **Ongoing**. Students pick what they need, their status, and their situation. Each option shows one line on what it is, why it's listed ("Mentions: Grad / professional"), and a link to the full card on the Food programs page (or the official page). Options that only serve a specific group, or that a program's own rules exclude (e.g. CalFresh for international students), are listed separately rather than hidden.
+
+What I did:
+- The page reads the same data as the rest of the site (`programs.js`, `schedule.js`), so program changes show up after a rebuild. Dated events, like the next free food distribution, come from `SCHEDULE`.
+- Added `OPTIONS` in `scripts/build_data.py`: per program, what it helps with, when to act, who it requires or excludes, access options, caveats, and a one-line summary. **The build fails if a program in the CSV has no `OPTIONS` entry**, so a new program can't silently drop off this page.
+- Added `data/basic-needs-resources.csv` for non-food help (built into `docs/data-for-web/resources.js`). Rows with an empty `verified` column show "Not yet verified" on the page.
+- Privacy: choices live only in the page. Nothing is saved, sent, or put in the URL.
+
+To update: edit `OPTIONS` or `data/basic-needs-resources.csv`, then run
+```
+python3 scripts/build_data.py
+```

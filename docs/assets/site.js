@@ -18,6 +18,8 @@ window.SECTIONS = [
     blurb: "What's actually served: dietary and allergen notes for events." },
   { title: "Getting there", href: "getting-there.html",
     blurb: "Bus routes, cost, and distance to each food location." },
+  { title: "Find my options", href: "options.html",
+    blurb: "Pick what applies to you and get a plan across food, housing, money, and clothing: what to do today, this week, and ongoing." },
 ];
 
 // Pages that appear in the nav but not as cards on the home page.

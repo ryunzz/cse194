@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find my options · Full Plate</title>
+  <meta name="description" content="Filter every Full Plate program and resource by your situation and get a plan: what to do today, what to apply for this week, and what keeps helping.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/options.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="wrap">
+    <h1>Find my options</h1>
+    <p class="lede">Choose what applies to you, and we sort everything on Full Plate, from food to housing, money, and clothing, into a plan: what you can do today, what to apply for this week, and what keeps helping after that.</p>
+
+    <section class="controls" aria-label="Filters">
+      <div><span class="control-label" id="l-need">What do you need help with?</span><div class="chips" id="need" role="group" aria-labelledby="l-need"></div></div>
+      <div><span class="control-label" id="l-status">I'm a…</span><div class="chips" id="status" role="group" aria-labelledby="l-status"></div></div>
+      <div><span class="control-label" id="l-res">Citizenship or visa <span class="group-hint">(skip if you'd rather not say)</span></span><div class="chips" id="res" role="group" aria-labelledby="l-res"></div></div>
+      <div><span class="control-label" id="l-sit">Anything else that applies</span><div class="chips" id="sit" role="group" aria-labelledby="l-sit"></div></div>
+      <div><span class="control-label" id="l-when">How soon?</span><div class="chips" id="when" role="group" aria-labelledby="l-when"></div></div>
+      <div><span class="control-label" id="l-access">Access needs</span><div class="chips" id="access" role="group" aria-labelledby="l-access"></div></div>
+      <div class="controls-foot">
+        <span>Your choices stay on this page. Nothing is saved or sent, and they clear when you close the tab.</span>
+        <div class="actions"><button class="linkbtn" id="copy" type="button">Copy my list</button><button class="linkbtn" id="clear-all" type="button">Clear all</button></div>
+      </div>
+    </section>
+
+    <div class="result-line">
+      <strong id="summary" aria-live="polite"></strong>
+      <span class="copy-msg" id="copy-msg" aria-live="polite"></span>
+    </div>
+
+    <section class="callout access-box" id="access-box" hidden aria-labelledby="access-h">
+      <h2 id="access-h">Ways to reach help that fit your access needs</h2>
+      <ul>
+        <li><strong>211 San Diego by relay:</strong> dial 7-1-1 and ask for (858) 300-1211, or TTY 1-800-735-2929 (English) and 1-800-855-3000 (Spanish). Help in 200+ languages, 24/7. <a href="https://211sandiego.org/contacts">Source</a></li>
+        <li><strong>Office for Students with Disabilities:</strong> Pepper Canyon Hall, Suite 300, with virtual appointments. osd@ucsd.edu · 858-534-4382. <a href="https://osd.ucsd.edu/">Source</a></li>
+        <li>Options below with a matching access tag are outlined and listed first.</li>
+      </ul>
+    </section>
+
+    <div id="plan"></div>
+
+    <details class="aside" id="check-box">
+      <summary id="check-sum"></summary>
+      <p class="muted">Each of these names a specific group in its own rules. If one of them describes you, pick it above and it moves into your plan.</p>
+      <ul class="opts" id="check-list"></ul>
+    </details>
+
+    <details class="aside" id="no-box">
+      <summary id="no-sum"></summary>
+      <p class="muted">Based on each program's own published rules for what you picked. Rules have exceptions. If you're unsure, ask UCSD Basic Needs (basicneeds@ucsd.edu).</p>
+      <ul class="opts" id="no-list"></ul>
+    </details>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="data-for-web/programs.js"></script>
+  <script src="data-for-web/schedule.js"></script>
+  <script src="data-for-web/resources.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/options.js"></script>
+</body>
+</html>
