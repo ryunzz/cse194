@@ -1,0 +1,46 @@
+/* Find my options page. Uses the shared tokens from style.css. */
+.group-hint { font-weight: 400; }
+.chip { min-height: 36px; }
+.controls-foot { display: flex; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: .7rem; font-size: .85rem; color: var(--muted); }
+.actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.copy-msg { font-size: .85rem; color: var(--accent); min-height: 1.2em; }
+
+.tag.hardship { background: var(--note-bg); color: var(--note); border-color: transparent; }
+.tag.access { background: var(--apply-bg); color: var(--apply); border-color: transparent; }
+.tag.access.hit { font-weight: 700; outline: 1.5px solid var(--apply); }
+.tag.unverified { border-style: dashed; }
+
+.step { margin-top: 1.5rem; }
+.step-head { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; border-left: 4px solid var(--c); padding-left: .7rem; margin-bottom: .7rem; }
+.step-head h2 { margin: 0; font-size: 1.2rem; }
+.step-head p { margin: 0; font-size: .92rem; color: var(--muted); flex-basis: 100%; }
+.step-count { font-size: .85rem; color: var(--muted); }
+.step.today { --c: var(--food); }
+.step.week { --c: var(--apply); }
+.step.ongoing { --c: var(--muted); }
+
+main .opts { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.opt { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .8rem var(--pad-x); box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; align-items: start; overflow-wrap: anywhere; }
+.opt h3 { font-size: 1.05rem; margin: 0; }
+.opt .gist { margin: .15rem 0 0; font-size: .95rem; }
+.opt .more { white-space: nowrap; font-size: .9rem; font-weight: 600; text-decoration: none; padding-top: .1rem; }
+.opt .more:hover { text-decoration: underline; }
+.opt .tags, .opt .why, .opt .caveat { grid-column: 1 / -1; }
+.opt .tags { margin: .45rem 0 .2rem; }
+.opt .why { font-size: .84rem; color: var(--muted); margin: .1rem 0 0; }
+.opt .caveat { margin: .35rem 0 0; font-size: .88rem; }
+.opt.dim { background: var(--surface-2); box-shadow: none; }
+
+details.aside { margin-top: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: .7rem var(--pad-x); }
+details.aside summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+details.aside[open] summary { margin-bottom: .7rem; }
+details.aside p.muted { font-size: .9rem; }
+
+.access-box h2 { margin: 0 0 .4rem; font-size: 1.05rem; }
+main .access-box ul { margin: 0; padding-left: 1.1rem; }
+.access-box li { margin: .2rem 0; }
+
+@media (max-width: 600px) {
+  .opt { grid-template-columns: 1fr; }
+  .opt .more { justify-self: start; }
+}

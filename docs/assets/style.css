@@ -108,7 +108,7 @@ a.section-card:hover { border-color: var(--accent); }
 
 /* Program cards */
 .cards { display: grid; gap: 1rem; }
-.card { min-width: 0; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--pad-y) var(--pad-x); box-shadow: var(--shadow); }
+.card { scroll-margin-top: 64px; /* clear the sticky header when linked by #id */ min-width: 0; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--pad-y) var(--pad-x); box-shadow: var(--shadow); }
 .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; flex-wrap: wrap; }
 .card h3 { font-size: 1.15rem; margin: 0; }
 .tags { display: flex; gap: .35rem; flex-wrap: wrap; margin: .5rem 0 .25rem; }

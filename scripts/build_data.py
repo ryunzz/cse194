@@ -49,6 +49,121 @@ EXCLUDES = {
     "CalFresh (California SNAP / EBT)": ["international", "undocumented"],
 }
 
+# ---------------------------------------------------------------------------
+# "Find my options" page (docs/options.html). One entry per program, keyed by
+# the CSV `name`; the build fails if a program is missing, so a new program
+# can't silently drop off that page.
+#
+# needs:    food | housing | money | clothing
+# when:     today (walk in / call now) | week (apply or book) | ongoing
+# requires: at least one of these must be picked for the program to land in
+#           the student's plan; otherwise it's listed under "Only for certain
+#           students". Tags: undergrad, grad, citizen, international,
+#           undocumented, parent, mealplan, atrisk, unhoused, senior
+# excludes: picks that move it under "Not open to you by the program's own
+#           rules" (on top of EXCLUDES above, which the Programs page also uses)
+# open_to:  "everyone" | "students" | "" (then the page lists `mentions`)
+# access:   virtual | relay | lang
+# caveats:  {tag: text} shown on the row when that tag is picked
+# gist:     ONE line for the plan. Keep it short: the full card on the
+#           Programs page has the details, and the page links to it.
+#           Write {next} where the next scheduled date (from SCHEDULE) goes.
+# ---------------------------------------------------------------------------
+OPTIONS = {
+    "Basic Needs Emergency Grant": dict(
+        needs=["money", "food", "housing"], when="week", open_to="students", access=["virtual"],
+        gist="Emergency money for rent, deposits, food, or transportation. Amount decided case by case."),
+    "Basic Needs Free Food Distributions": dict(
+        needs=["food"], when="ongoing", open_to="everyone",
+        gist="Walk-up produce and shelf-stable food at Malk Hall. {next}"),
+    "CalFresh (California SNAP / EBT)": dict(
+        needs=["food"], when="week", access=["virtual"],
+        caveats={"mealplan": "Not eligible if your dining plan covers more than half your meals.",
+                 "grad": "Grad students need to meet one exemption, like work-study or 20 hours a week of work."},
+        gist="Monthly grocery money on an EBT card, up to $306 for one person. Decisions in up to 30 days, or 3 if expedited."),
+    "CSA Box Program (GPSA)": dict(
+        needs=["food"], when="ongoing", requires=["grad"],
+        gist="A weekly box of 5–6 produce items, free or discounted based on your application."),
+    "Feeding San Diego": dict(
+        needs=["food"], when="today", open_to="everyone",
+        gist="Free grocery marketplace on Waples St, once a month per household. Walk-ins welcome; reserving skips the wait."),
+    "iTable": dict(
+        needs=["food"], when="week", requires=["international"],
+        gist="Grocery e-cards for short-term emergencies. First-time applicants get priority."),
+    "Restaurant Meals Program (RMP)": dict(
+        needs=["food"], when="ongoing", requires=["unhoused", "senior"], excludes=["international", "undocumented"],
+        gist="Use CalFresh for prepared meals at participating restaurants. Every household member must qualify."),
+    "San Diego Food Bank": dict(
+        needs=["food"], when="today", open_to="everyone",
+        gist="Find an emergency grocery site near you by zip, day, and distance."),
+    "Swipe Out Hunger": dict(
+        needs=["food"], when="ongoing", requires=["mealplan"],
+        gist="Donated dining dollars for students running low. Fall 2026 status unconfirmed."),
+    "WIC": dict(
+        needs=["food"], when="week", requires=["parent"],
+        gist="Free healthy foods and nutrition support during pregnancy and for kids under 5."),
+    "Yes! Food": dict(
+        needs=["food"], when="week", requires=["undocumented"],
+        gist="$50–$200 a month in grocery e-gift cards. Doesn't affect financial aid."),
+}
+OPTION_TAGS = {"undergrad", "grad", "citizen", "international", "undocumented",
+               "parent", "mealplan", "atrisk", "unhoused", "senior"}
+OPTION_NEEDS = {"food", "housing", "money", "clothing"}
+OPTION_WHEN = {"today", "week", "ongoing"}
+OPTION_ACCESS = {"virtual", "relay", "lang"}
+
+
+def check_option(name, o):
+    """Fail the build on a typo instead of letting a program vanish from the page."""
+    def bad(msg):
+        raise SystemExit(f"Options for '{name}': {msg}")
+    if not o.get("needs") or not set(o["needs"]) <= OPTION_NEEDS:
+        bad(f"needs must be from {sorted(OPTION_NEEDS)}")
+    if o.get("when") not in OPTION_WHEN:
+        bad(f"when must be one of {sorted(OPTION_WHEN)}")
+    for k in ("requires", "excludes"):
+        if not set(o.get(k, [])) <= OPTION_TAGS:
+            bad(f"{k} must be from {sorted(OPTION_TAGS)}")
+    if not set(o.get("caveats", {})) <= OPTION_TAGS:
+        bad(f"caveats keys must be from {sorted(OPTION_TAGS)}")
+    if not set(o.get("access", [])) <= OPTION_ACCESS:
+        bad(f"access must be from {sorted(OPTION_ACCESS)}")
+    if o.get("open_to", "") not in ("everyone", "students", ""):
+        bad("open_to must be 'everyone', 'students', or empty")
+    if not o.get("gist"):
+        bad("gist is required")
+
+
+def option_fields(o, excludes):
+    return {"needs": o["needs"], "when": o["when"], "requires": o.get("requires", []),
+            "excludes": sorted(set(excludes) | set(o.get("excludes", []))),
+            "open_to": o.get("open_to", ""), "access": o.get("access", []),
+            "caveats": o.get("caveats", {}), "gist": o["gist"]}
+
+
+def split_list(s):
+    return [x.strip() for x in (s or "").split("|") if x.strip()]
+
+
+# Non-food help (housing, money, clothing, 211) for the Find my options page.
+def build_resources():
+    with open(DATA / "basic-needs-resources.csv", newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    out = []
+    for r in rows:
+        r = {k: (v or "").strip() for k, v in r.items()}
+        o = {"needs": split_list(r["needs"]), "when": r["when"], "requires": split_list(r["requires"]),
+             "excludes": split_list(r["excludes"]), "open_to": r["open_to"], "access": split_list(r["access"]),
+             "caveats": {}, "gist": r["gist"]}
+        check_option(r["name"], o)
+        out.append({"id": slug(r["name"]), "name": r["name"], "link": r["link"],
+                    "source": split_list(r["source"]), "verified": r["verified"],
+                    "food_insecure_flag": r["food_insecure_flag"].lower() == "yes",
+                    "options": option_fields(o, [])})
+    out.sort(key=lambda x: x["name"].lower())
+    write_js("resources.js", "RESOURCES", out)
+    return out
+
 
 def write_js(name, var, rows):
     OUT.mkdir(parents=True, exist_ok=True)
@@ -74,6 +189,10 @@ def build_programs():
         p["mentions"] = MENTIONS[name]
         p["excludes"] = EXCLUDES.get(name, [])
         p["id"] = slug(name)
+        if name not in OPTIONS:
+            raise SystemExit(f"Add '{name}' to OPTIONS in scripts/build_data.py (Find my options page)")
+        check_option(name, OPTIONS[name])
+        p["options"] = option_fields(OPTIONS[name], p["excludes"])
         programs.append(p)
     programs.sort(key=lambda p: p["name"].lower())  # alphabetical: no ranking
     write_js("programs.js", "PROGRAMS", programs)
@@ -331,3 +450,5 @@ if __name__ == "__main__":
     slots, anytime = build_schedule(p)
     print(f"schedule.js: {len(slots)} time slots across {len(SCHEDULE)} programs; {len(anytime)} programs with no set hours")
     print(f"calendar/food-programs.ics: {ICS_OUT.read_text().count('BEGIN:VEVENT')} calendar events")
+    res = build_resources()
+    print(f"resources.js: {len(res)} non-food resources ({sum(1 for x in res if not x['verified'])} not yet verified)")
