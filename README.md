@@ -147,3 +147,11 @@ To update: edit `OPTIONS` or `data/basic-needs-resources.csv`, then run
 ```
 python3 scripts/build_data.py
 ```
+
+_Updated by Cielo Smith, November 30, 2026_
+---
+
+
+added information and details about CalFresh snap EBT qualifications and process. Verified Basic needs assistance information.
+
+to review/edit: school food pantry information
