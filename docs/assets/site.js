@@ -10,12 +10,6 @@
 window.SECTIONS = [
   { title: "Food programs", href: "programs.html",
     blurb: "CalFresh, Yes! Food, iTable, WIC and more: who each one mentions, how to apply, and where to use it." },
-  { title: "Free food events", href: null,
-    blurb: "Campus events with free food, gathered from club and org posts." },
-  { title: "Food resources", href: null,
-    blurb: "Pantries and other places to get food on and near campus." },
-  { title: "Nutrition & dietary info", href: null,
-    blurb: "What's actually served: dietary and allergen notes for events." },
   { title: "Getting there", href: "getting-there.html",
     blurb: "Bus routes, cost, and distance to each food location." },
   { title: "Find my options", href: "options.html",
