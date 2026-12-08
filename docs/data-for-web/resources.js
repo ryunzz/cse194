@@ -151,9 +151,9 @@ window.RESOURCES = [
  {
   "id": "ucsd-emergency-housing",
   "name": "UCSD Emergency Housing",
-  "link": "https://basicneeds.ucsd.edu/housing-security/emergency-housing/index.html",
+  "link": "https://basicneeds.ucsd.edu/housing-security/emergency-housing.html",
   "source": [
-   "https://basicneeds.ucsd.edu/housing-security/emergency-housing/index.html"
+   "https://basicneeds.ucsd.edu/housing-security/emergency-housing.html"
   ],
   "verified": "",
   "food_insecure_flag": true,
