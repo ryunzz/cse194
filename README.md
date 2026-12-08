@@ -62,7 +62,7 @@ The full list (30+ sources, grouped by section) is on the [About & sources page]
 
 ## Designated contact for course staff
 
-- **Name:** Emily Chen
+- **Name:** Emily Chen 
 - **Email:** emc001@ucsd.edu
 
 ## AI disclosure
