@@ -3,6 +3,7 @@
 Full Plate gathers food programs, program hours, CalFresh restaurants, and transit directions for UC San Diego students in one place. It reports what each program's own pages say, such as who it serves, how to apply, where to use it, and when it's open, so students can decide what fits them. It does not decide eligibility.
 
 **Live site:** https://full-plate-mu.vercel.app (no login, works on phones)
+**Repo/Github link**: https://github.com/ryunzz/cse194
 
 ## Run it yourself
 
