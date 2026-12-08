@@ -45,6 +45,7 @@ python3 scripts/build_transit.py
 - The "mentions" filters are our reading of each program's eligibility text, not an eligibility decision.
 - The restaurant list comes from the state's published list, covers San Diego County only, and changes as restaurants join and leave.
 - Transit walk times are estimates (straight-line distance × 1.3). NCTD lines are not included. A few restaurant addresses couldn't be placed on the map, so they have no transit details.
+- Not all MTS lines have been displayed on the 'Getting There' map, but should be visible as a potential route for students to take to a desired resource, once searched. 
 
 ## Accessibility
 
