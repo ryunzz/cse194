@@ -56,16 +56,14 @@ The full list (30+ sources, grouped by section) is on the [About & sources page]
 
 ## Maintenance
 
-<!-- TODO (team): update the date, confirm the plan after the course, and fill in the contact. -->
 - **Last updated:** November 26, 2026
-- **After the course:** [Team to confirm: whether Full Plate will keep being updated after Fall 2026.]
+- **After the course:** Full plate will take a pause in maintainence for the holidays, and Emily will resume to maintain it after Fall 2026.
 - **Questions or issues:** open an issue at https://github.com/ryunzz/cse194/issues
 
 ## Designated contact for course staff
 
-<!-- TODO (team): required by the final rubric. -->
-- **Name:** [TODO]
-- **Email:** [TODO]
+- **Name:** Emily Chen
+- **Email:** emc001@ucsd.edu
 
 ## AI disclosure
 
